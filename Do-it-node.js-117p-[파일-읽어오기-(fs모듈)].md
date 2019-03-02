@@ -6,13 +6,12 @@ var fs = require('fs');
 // 파일을 동기식 IO로 읽어들입니다.
 var data = fs.readFileSync('./package.json', 'utf8');               // 해당 프로젝트 폴더안에 있는 package.json파일을 읽어옴 
 
-// 읽어들인 데이터를 출력합니다.
+// 읽어들인 데이터를 출력합니다. 위에서 파일이 다 읽어지기 전에는 실행되지 않음.
 console.log(data);
 </pre>
 
 비동기식IO로 읽어오기
 <pre>
-// fs = 파일시스템 모듈임, 기능이 많음, 파일읽기와 쓰기 메소드가 가장 많이 사용됨 readFile() readFileSync() writeFile() writeFileSync()
 var fs = require('fs');
 
 // 파일을 비동기식 IO로 읽어들입니다.
