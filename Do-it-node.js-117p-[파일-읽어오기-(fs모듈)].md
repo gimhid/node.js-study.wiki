@@ -21,5 +21,5 @@ fs.readFile('./package.json', 'utf8', function(err, data) {              // 3번
     console.log(data);                                                  // 읽어 들인 데이터를 출력합니다. 
 })
 
-console.log('프로젝트 폴더 안의 package.json 파이를 읽도록 요청했습니다.');    // readFile() 메소드가 먼저 실행되었지만 이 부분이 먼저 실행되었음
+console.log('프로젝트 폴더 안의 package.json 파일을 읽도록 요청했습니다.');    // readFile() 메소드가 먼저 실행되었지만 이 부분이 먼저 실행되었음
 </pre>
