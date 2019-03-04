@@ -4,7 +4,7 @@
 var fs = require('fs');
 
 // 파일을 동기식 IO로 읽어들입니다.
-var data = fs.readFileSync('./package.json', 'utf8');               // 해당 프로젝트 폴더안에 있는 package.json파일을 읽어옴 
+var data = fs.readFileSync('./package.json', 'utf8');               // 해당 프로젝트 폴더안에 있는 package.json파일을 읽어옴, 인코딩방식은 utf8
 
 // 읽어들인 데이터를 출력합니다. 위에서 파일이 다 읽어지기 전에는 실행되지 않음.
 console.log(data);
