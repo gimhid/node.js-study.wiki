@@ -11,7 +11,7 @@ function add(a, b, callback) {
 // 2. add()함수 내부에 함수를 생성하여 결과값을 리턴받는 방법
     var count = 0;
     var history = function () {
-        count++;                                                    // count가 윗윗줄의 var count = 0에 원래 영향 못미쳐야 하지만, 클로져로 인해 변경가능
+        count++;                                                    // count++가 윗윗줄의 var count = 0에 원래 영향 못미쳐야 하지만, 클로져로 인해 변경가능
         return count + ' : ' + a+ ' + ' + b + ' = ' + result;
     };
     return history;
