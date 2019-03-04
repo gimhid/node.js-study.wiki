@@ -16,7 +16,7 @@ Calc.prototype.add = function (a, b) {                  // 인스턴스 객체�
     return a + b;
 }
 
-module.exports = Calc;                                  // 모듈을 불러들이는 쪽에서 Calc 객체를 차모할 수 있도록 Calc 객체를 지정 
+module.exports = Calc;                                  // 모듈을 불러들이는 쪽에서 Calc 객체를 참조할 수 있도록 Calc 객체를 지정 
 module.exports.title = 'calculator';                    // 추가적으로 title 속성을 만들어서 calculator로 이름 지어줌
 
 </pre>
