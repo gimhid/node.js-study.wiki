@@ -2,7 +2,7 @@
 'use strict'
 var util = require('util');                             // util 모듈 불러오기
 var EventEmitter = require('events').EventEmitter;      // EventEmitter는 events 모듈안에 정의되어 있음, 모듈을 불러와서
-                                                        // 그안의 속성으로 들어있는 EventEmitter 객체를 참조함 (밑에서 inherits메소드를 통해 Calc가 on, emit메소드를 사용가능하게 해줌)
+                                                        // 모듈안의 EventEmitter 메소드를 참조함 (밑에서 inherits메소드를 통해 Calc가 on, emit메소드를 사용가능하게 해줌)
 var Calc = function() {
     var self = this;    
     this.on('stop', function() {                        // stop 이벤트가 전달되면 콜백함수 실행
