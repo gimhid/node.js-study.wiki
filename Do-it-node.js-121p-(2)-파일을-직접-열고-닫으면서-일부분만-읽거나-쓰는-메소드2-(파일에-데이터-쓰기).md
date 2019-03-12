@@ -10,7 +10,7 @@ fs.open('./output.txt', 'w', function(err, fd) {                                
     fs.write(fd, buf, 0, buf.length, null, funcion(err, written, buffer) {            // 파일이 열리면 fd객체를 전달받음, 이 fd 객체로 파일을 구별함
         if(err) throw err;
 
-        console.log(err, written, buffer);                                            // written부분에 어느위치에 데이터를 쓸지 설정한 부분이 들어감 (여기서는 null), buffer에는 buf의 길이가 들어감
+        console.log(err, written, buffer);                                            // written부분에 어느위치에 데이터를 쓸지 설정한 부분이 들어감 (여기서는 null), buffer에는 buf의 길이가 들어감(여기서는 8)
 
         fs.close(fd, function() {
         console.log('파일 열고 데이터 쓰고 파일 닫기 완료.');
