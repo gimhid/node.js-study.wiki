@@ -7,7 +7,7 @@ fs.open('./output.txt', 'w', function(err, fd) {                                
     if(err) throw err;                                                                // err이 있으며 err을 출력하고 이후 명령문은 무시
 
     var buf = new Buffer('안녕!\n');                                                  // 데이터는 필요한 만큼 Buffer객체 안에 쓴다. 콜백함수 안에서 버퍼객체를 하나 만들고 '안녕!' 이라는 글자를 넣음
-    fs.write(fd, buf, 0, buf.length, null, function(err, written, buffer) {            // 파일이 열리면 fd객체를 전달받음, 이 fd 객체로 파일을 구별함
+    fs.write(fd, buf, 0, buf.length, null, function(err, written, buffer) {           // 파일이 열리면 fd객체를 전달받음, 이 fd 객체로 파일을 구별함
         if(err) throw err;
 
         console.log(err, written, buffer);                                            // written부분에 어느위치에 데이터를 쓸지 설정한 부분이 들어감 (여기서는 null), buffer에는 buf의 길이가 들어감(여기서는 8)
