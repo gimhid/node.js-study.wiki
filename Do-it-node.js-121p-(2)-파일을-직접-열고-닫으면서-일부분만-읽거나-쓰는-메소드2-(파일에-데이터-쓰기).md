@@ -1,7 +1,8 @@
 <pre>
 var fs = require('fs');
 
-// 파일열고-쓰고-닫고 (open-write-close)
+// 파일열고-쓰고-닫고 과정 (open-write-close)
+
 fs.open('./output.txt', 'w', function(err, fd) {                                      // 1번째 파라미터: 파일이름 전달, 2번째 파라미터: 읽기맘 하는 모드, 3번째 파라미터: 앞의 작업이 완료되면 콜백함수 호출
     if(err) throw err;                                                                // err이 있으며 err을 출력하고 이후 명령문은 무시
 
