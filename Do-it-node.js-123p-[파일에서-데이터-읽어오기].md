@@ -1,3 +1,4 @@
+<pre>
 "use strict"
 var fs = require('fs');
 
@@ -25,3 +26,5 @@ fs.open('./output.txt', 'r', function(err,fd) {
 
 
 // 파일을 실행하면 파일에서 읽은 데이터가 콘솔창에 출력됩니다.
+
+</pre>
