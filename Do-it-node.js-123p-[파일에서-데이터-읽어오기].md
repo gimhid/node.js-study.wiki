@@ -15,9 +15,9 @@ fs.open('./output.txt', 'r', function(err,fd) {
         if(err) throw err;
         
         var inStr = buffer.toString('utf8', 0, bytesRead);                      // 내 생각 : buffer 객체를 utf8로, 0지점부터, 맨끝지점까지(bytesRead = null = 쓰기 시작지점 = 맨끝지점)
-        console.log('파일에서 읽은 데이터 : %s' , inStr);
+        console.log('파일에서 읽은 데이터 : %s' , inStr);                          // 안녕! 반환
         
-        console.log(err, bytesRead, buffer);
+        console.log(err, bytesRead, buffer);                                    // null 8 반환
         
         fs.close(fd, function() {
             console.log('output.txt 파일을 열고 읽기 완료.');
