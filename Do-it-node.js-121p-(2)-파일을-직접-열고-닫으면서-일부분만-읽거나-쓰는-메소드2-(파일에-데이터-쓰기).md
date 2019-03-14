@@ -12,6 +12,10 @@ fs.open('./output.txt', 'w', function(err, fd) {                                
 buffer객체는 바이너리 데이터를 읽고 쓰는데 활용, 지정된 파일에 기록, offset에 버퍼의 부분을 결정해 기입, length에 바이트 수를 지정, position에 이 데이터를 기록할 파일 시작부분(false면 시작부분) 오프셋 설정
 콜백함수는 3개 인자 - err, 얼마나 많은 바이트가 쓰였는지, buffer
 자세한 설명은 https://nodejs.org/api/fs.html#fs_fs_write_fd_buffer_offset_length_position_callback */
+/*write() 메서드를 통해 데이터를 출력합니다. 데이터를 출력할 대상이 누구인지 알아야 하기 때문에 파일 디스크립터 객체인 fd를 첫번째 인자로 넘기며 이때 데이터는 버퍼객체에 담아 넘기게 됩니다.
+이후 0과 buf.length를 넘겨주는데 이는 버퍼에 담긴 데이터중 어디서부터 어디까지를 출력할지 정해줍니다. 0부터 버퍼의 길이까지 넘긴다고 했으니 결국 버퍼에 담긴 데이터 모두를 출력하겠다는 의미가 됩니다.
+출력이 끝났을 때 호출될 콜백을 마지막에 넘깁니다. 출처: https://dololak.tistory.com/124 [코끼리를 냉장고에 넣는 방법]
+*/
     fs.write(fd, buf, 0, buf.length, null, function(err, written, buffer) {         // 파일이 열리면 fd객체를 전달받음, 이 fd 객체로 파일을 구별함
         if(err) throw err;
 
