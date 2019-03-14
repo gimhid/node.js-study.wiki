@@ -19,7 +19,7 @@ var str1 = buffer1.toString('utf8', 0, byteLen);                    // buffer1�
 var str2 = buffer2.toString('utf8');                                // buffer2의 내용을 문자열로 변환 (?)
 
 // 첫 번째 버퍼 객체의 문자열을 두 번째 버퍼 객체로 복사합니다.
-buffer1.copy(buffer2, 0, 0, len);                                   // buffer1의 문자열을 buffer2로 복사, (index 0부터, 나머지 파라미터 보충 필요)
+buffer1.copy(buffer2, 0, 0, len);                                   // buffer1의 문자열을 buffer2로 복사, (index 0부터, buffer2에 복사할 지점=0, buffer1 가져올 시작지점=0, buffer1 가져올 종료지점=len(길이만큼))
 console.log('두 번째 버퍼에 복사한 후의 문자열 : %s', buffer2.toString('utf8')); // 안녕!2!를 반환
 
 // 두 개의 버퍼를 붙여줍니다.
