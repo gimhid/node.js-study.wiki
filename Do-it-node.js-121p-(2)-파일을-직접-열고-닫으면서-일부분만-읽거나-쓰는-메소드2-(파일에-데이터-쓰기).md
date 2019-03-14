@@ -9,9 +9,9 @@ fs.open('./output.txt', 'w', function(err, fd) {                                
 
     var buf = new Buffer('안녕!\n');                                                 // 콜백함수 안에서 버퍼객체를 하나 만들고 '안녕!' 이라는 글자를 넣음. 데이터는 필요한 만큼 Buffer객체 안에 쓴다. 
 /* write 메소드를 이용해서 파일에 내용을 쓴다. buf 객체에 필요한 만큼 데이터를 쓴다. (양식 : fs.write(fd, buffer, offset, length, position, 콜백함수)
-            buffer객체는 바이너리 데이터를 읽고 쓰는데 활용, 지정된 파일에 기록, offset에 버퍼의 부분을 결정해 기입, length에 바이트 수를 지정, position에 이 데이터를 기록할 파일 시작부분(false면 시작부분) 오프셋 설정
-            콜백함수는 3개 인자 - err, 얼마나 많은 바이트가 쓰였는지, buffer
-            자세한 설명은 https://nodejs.org/api/fs.html#fs_fs_write_fd_buffer_offset_length_position_callback */
+buffer객체는 바이너리 데이터를 읽고 쓰는데 활용, 지정된 파일에 기록, offset에 버퍼의 부분을 결정해 기입, length에 바이트 수를 지정, position에 이 데이터를 기록할 파일 시작부분(false면 시작부분) 오프셋 설정
+콜백함수는 3개 인자 - err, 얼마나 많은 바이트가 쓰였는지, buffer
+자세한 설명은 https://nodejs.org/api/fs.html#fs_fs_write_fd_buffer_offset_length_position_callback */
     fs.write(fd, buf, 0, buf.length, null, function(err, written, buffer) {         // 파일이 열리면 fd객체를 전달받음, 이 fd 객체로 파일을 구별함
         if(err) throw err;
 
