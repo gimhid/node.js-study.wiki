@@ -7,7 +7,7 @@
 var output = '안녕!';
 var buffer1 = new Buffer(10);                                       // 빈 버퍼 객체를 만들고 그 크기만 지정
 var len = buffer1.write(output, 'utf8');                            // buffer.write() 메소드를 이용해서 문자열을 넣음 - 여분의 공간은 그대로 버퍼에 남아있음  
-console.log('첫 번째 버퍼의 문자열 : %s', buffer1.toString());         // 버퍼 객체를 string으로 바꿔서 출력 (buffer은 본래 바이너리 형태여서 출력하려면 바꿔주는듯)
+console.log('첫 번째 버퍼의 문자열 : %s', buffer1.toString());        // 버퍼 객체를 string으로 바꿔서 출력 (buffer은 본래 바이너리 형태여서 출력하려면 바꿔주는듯)
 
 // 버퍼 객체를 문자열을 이용해 만듭니다.
 var buffer2 = new Buffer('안녕 2!', 'utf8');                         // 버퍼 객체를 만들면서 문자열을 넣음
