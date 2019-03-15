@@ -5,12 +5,12 @@
 
 var fs = require('fs');
 
-var infile = fs.createReadSream('./output.txt', {flags:'r'});        // 
-var outfile = fs.createWriteStream('./output2.txt', {flags: 'w'});   // 
+var infile = fs.createReadSream('./output.txt', {flags:'r'});        // 입력스트림 객체를 만듬 (호출시 output.txt에서 내용을 하나의 덩어리(chunk) 읽어들임) 
+var outfile = fs.createWriteStream('./output2.txt', {flags: 'w'});   // 출력스트림 객체를 만듬 (호출시 output.txt에서 내용을 하나의 덩어리(chunk) 써넣음) 
 
-infile.on('data', function(data) {
-    console.log('읽어들인 데이터', data);
-    outfile.write(data);
+infile.on('data', function(data) {                                   // 입력스트림으로 데이터를 입력받음
+    console.log('읽어들인 데이터', data);                             // 데이터 입력받는 작업이 끝나면
+    outfile.write(data);                                             // 출력스트림으로 데이터를 출력함
 });
 
 infile.on('end', function() {
