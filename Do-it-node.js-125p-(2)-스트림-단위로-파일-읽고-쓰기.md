@@ -14,16 +14,16 @@ infile.on('data', function(data) {                                   // 입력�
     outfile.write(data);                                             // 출력스트림으로 데이터를 출력함
 });
 
-infile.on('end', function() {
-    console.log('파일 읽기 종료');
-    outfile.end(function() {
+infile.on('end', function() {                                        // 데이터 읽기가 완료되면 end 이벤트 발생, 콜백함수 실행됨  
+    console.log('파일 읽기 종료');                                    
+    outfile.end(function() {                                         // 
         console.log('파일 쓰기 종료.');
     });
 });
 
 // 파일을 실행하면 새로운,output2.txt 파일이 만들어지며, 그 안에 output.txt 파일의 내용이 똑같이 들어있다. 
 // data, end, error은 EventEmitter인 읽기스트림에서 가지고 있는 이벤트이다.
-// data 이벤트는 파일의 일부를 리턴, end 이벤트는 읽기가 완료되었을때 호출, error 이벤트는 에러가 발생했을때 호출됨 
+// data 이벤트는 파일의 일부를 리턴, end 이벤트는 data읽기가 완료되었을때 호출(발생), error 이벤트는 data를 읽는 도중 에러가 발생했을때 호출됨(발생) 
 
 </pre>
 
