@@ -11,7 +11,7 @@ var outname = './output2.txt';
 
 fs.exists(outname, function(exists) {
     if(exists) { 
-        fs.unlink(outname, function(err) {
+        fs.unlink(outname, function(err) {                          // 기존에 만들어 놓은 output2.txt 파일이 있으면 파일이 중복될 수 있음, 같은 이름 파일을 다시 만들기 전에 이전 파일을 삭제하도록 unlink() 메소드 사용 
            if(err) throw err;
            console.log('기존 파일 [' + outname + '] 삭제함.');
         });
