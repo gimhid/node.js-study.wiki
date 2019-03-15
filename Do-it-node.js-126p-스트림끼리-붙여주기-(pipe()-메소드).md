@@ -20,6 +20,6 @@ fs.exists(outname, function(exists) {                               // fs.exist(
     var infile = fs.createReadStream(inname, {flags : 'r'});
     var outfile = fs.createWriteStream(outname, {flags : 'w'});
 
-    infile.pipe(outfile);
+    infile.pipe(outfile);                                           // infile과 outfile을 연결함
     console.log ('파일 복사 [' + inname + ' ] -> [' + outname + ']');
 });
