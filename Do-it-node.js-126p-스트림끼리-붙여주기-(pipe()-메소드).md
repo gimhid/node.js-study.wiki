@@ -23,3 +23,5 @@ fs.exists(outname, function(exists) {                               // fs.exist(
     infile.pipe(outfile);                                           // infile과 outfile을 연결함
     console.log ('파일 복사 [' + inname + ' ] -> [' + outname + ']');
 });
+
+// 파일을 실행해보면 두 개의 스트림 객체를 연결하기만 했어도 파일 내용이 복사되었음을 알 수 있음.
