@@ -17,10 +17,10 @@ fs.exists(outname, function(exists) {                               // fs.exist(
         });
     }
 
-    var infile = fs.createReadStream(inname, {flags : 'r'});
-    var outfile = fs.createWriteStream(outname, {flags : 'w'});
+    var infile = fs.createReadStream(inname, {flags : 'r'});        // ReadeStream을 만들어 객체이 할당
+    var outfile = fs.createWriteStream(outname, {flags : 'w'});     // WriteStream을 만들어 객체에 할당
 
-    infile.pipe(outfile);                                           // infile과 outfile을 연결함
+    infile.pipe(outfile);                                           // infile과 outfile을 연결함 (스트림 연결)
     console.log ('파일 복사 [' + inname + ' ] -> [' + outname + ']');
 });
 
