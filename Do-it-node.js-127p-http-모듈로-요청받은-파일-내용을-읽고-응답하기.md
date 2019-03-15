@@ -8,7 +8,7 @@ var http = require('http');
 
 var server = http.createServer(function(req, res) {
     var instream = fs.createReadStream('./output.txt');        // output.txt 파일에서 스트림을 만든 후 객체에 할당
-    instream.pipe(res);
+    instream.pipe(res);                                        // 클라이언트로 데이터를 보낼 수 있는 스트림(res)와 연결해줌, res도 스트림 객체임, 데이터를 쓰기 위해 웹서버에서 클라이언트쪽에 만들었음
 });
 server.listen(7001, '127,0,0,1');
 </pre>
