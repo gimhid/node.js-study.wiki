@@ -7,7 +7,7 @@ var fs = require('fs);
 var http = require('http');
 
 var server = http.createServer(function(req, res) {
-    var instream = fs.createReadStream('./output.txt');
+    var instream = fs.createReadStream('./output.txt');        // output.txt 파일에서 스트림을 만든 후 객체에 할당
     instream.pipe(res);
 });
 server.listen(7001, '127,0,0,1');
