@@ -14,7 +14,7 @@ infile.on('data', function(data) {                                   // 입력�
     outfile.write(data);                                             // 출력스트림으로 데이터를 출력함
 });
 
-infile.on('end', function() {                                        // 데이터 읽기가 완료되면 end 이벤트 발생함, 이후 콜백함수 실행됨  
+infile.on('end', function() {                                        // 기다리다가 데이터 읽기가 완료되면 end 이벤트 발생함, 이후 콜백함수 실행됨  
     console.log('파일 읽기 종료');                                    
     outfile.end(function() {                                         // end 이벤트를 받아서 함수실행
         console.log('파일 쓰기 종료.');
