@@ -14,12 +14,12 @@ function timeStampFormat() {                               // 현재시간을 �
 };
 
 var logger = winston.createLogger({                        // logger : 로그를 출력하는 객체를 말함
-    transports: [                                          // winston 모듈로 만드는 logger는 transports라는 속성값으로 여러개의 설정 정보를 전달할 수 있다. 
+    transports: [                                          // winston 모듈로 만드는 logger는 transports라는 속성값으로 여러개의 설정 정보를 전달할 수 있다. (transports = 로그저장소)
         new (winstonDaily)({                               // 새로운 winstonDaily 객체 만듬 (파일정보출력포맷 : Daily, 로그를 매일 새로운 파일에 기록)
             name:'ingo-file',                              // 이름은 info-file
             filename: './log/server',                      // 로그 저장할 위치
             datePattern: '_yyyy-MM-dd.log',                // 날짜패턴 (제대로 안되면 소문자 대문자로 바꾸고 .log 삭제해볼것)
-            colorize: false,                               // colorize false
+            colorize: false,                               // 콘솔창의 로그가 컬러로 찍히지 않음
             maxsize: 50000000,                             // 최대크기 50mb, 넘어가면 자동으로 새로운 파일로 생성됨
             maxFiles: 1000,                                // 파일 개수는 최대 1000개까지
             level: 'info',                                 // info 수준의 로그만 기록 (info 보다 높은 레벨만 출력)
