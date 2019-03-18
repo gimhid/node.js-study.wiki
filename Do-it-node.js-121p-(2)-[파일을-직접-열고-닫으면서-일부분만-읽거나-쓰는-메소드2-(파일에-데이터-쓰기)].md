@@ -8,7 +8,7 @@ var fs = require('fs');
 fs.open('./output.txt', 'w', function(err, fd) {                                     // 1번째 파라미터: 파일이름 전달, 2번째 파라미터: 읽기맘 하는 모드, 3번째 파라미터: 앞의 작업이 완료되면 콜백함수 호출
     if(err) throw err;                                                               // err이 있으며 err을 출력하고 이후의 함수는 실행하지 않는다.
 
-    var buf = new Buffer('안녕!\n');                                                 // 콜백함수 안에서 버퍼객체를 하나 만들고 '안녕!' 이라는 글자를 넣음. 데이터는 필요한 만큼 Buffer객체 안에 쓴다. 
+    var buf = new Buffer('안녕!\n');                                                 // 콜백함수 안에서 버퍼객체를 하나 만들고 '안녕!' 이라는 글자를 넣음. 데이터는 필요한 만큼 Buffer객체 안에 쓴다.(알아서 할당되었음) 
 
     fs.write(fd, buf, 0, buf.length, null, function(err, written, buffer) {         // 파일이 열리면 fd객체를 전달받음, 이 fd 객체로 파일을 구별함
         if(err) throw err;
