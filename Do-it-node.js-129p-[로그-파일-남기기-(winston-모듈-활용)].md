@@ -13,8 +13,8 @@ function timeStampFormat() {
     return moment().format('YYYY-MM-DD HH:mm::ss.SSS zz'); // ex) '2016-05-01 20:14:28.500+0900'
 };
 
-var logger = new (winston.Logger)({
-    transports: [
+var logger = new (winston.Logger)({                        // logger : 로그를 출력하는 객체를 말함
+    transports: [                                          // winston 모듈로 만드는 logger는 transports라는 속성값으로 여러개의 설정 저오를 전달할 수 있다. 
         new (winstonDaily)({
             name:'ingo-file',
             filename: './log/server',
