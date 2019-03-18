@@ -15,14 +15,14 @@ function timeStampFormat() {
 
 var logger = new (winston.Logger)({                        // logger : 로그를 출력하는 객체를 말함
     transports: [                                          // winston 모듈로 만드는 logger는 transports라는 속성값으로 여러개의 설정 정보를 전달할 수 있다. 
-        new (winstonDaily)({
-            name:'ingo-file',
-            filename: './log/server',
-            datePattern: '_yyyy-MM-dd.log',
-            colorize: false,
-            maxsize: 50000000,
-            maxFiles: 1000,
-            level: 'info',
+        new (winstonDaily)({                               // 새로운 winstonDaily 객체 만듬 (로그를 매일 새로운 파일에 기록)
+            name:'ingo-file',                              // 이름은 info-file
+            filename: './log/server',                      // 로그 저장할 위치
+            datePattern: '_yyyy-MM-dd.log',                // 날짜패턴
+            colorize: false,                               // colorize false
+            maxsize: 50000000,                             // 최대크기 50mb, 넘어가면 자동으로 새로운 파일로 생성됨
+            maxFiles: 1000,                                // 파일 개수는 최대 1000개까지
+            level: 'info',                                 // info 수준의 로그만 기록
             showLevel: true,
             json: false, 
             timestamp: timeStampFormat
