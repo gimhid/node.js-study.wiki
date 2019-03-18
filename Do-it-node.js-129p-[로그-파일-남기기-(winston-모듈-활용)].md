@@ -2,6 +2,11 @@
 로그를 남기려면 설정이 필요하다. 이렇게 설정한 코드는 한번 만들어두면 
 복사해서 일부 변경 후 다른 프로그램에서도 사용 가능하니까 잘 이해해둘것
 
+로그 수준 = 어느정보까지 출력할 것인지 결정하는 것(오류만 보여줄 것인지 사소한 정보까지 모두 보여줄 것인지 등)
+winston 모듈에서 사용하는 로그수준은 단계별로 구성되며, 하위수준은 상위수준을 모두 포함하여 출력한다.
+
+*debug: 0 > info: 1 > notice: 2 > warning: 3 > error: 4 > alert: 6 > emerg: 7 
+
 <pre>
 "use strict"
 
@@ -22,10 +27,10 @@ var logger = winston.createLogger({                        // logger : 로그를
             colorize: false,                               // 콘솔창의 로그가 컬러로 찍히지 않음
             maxsize: 50000000,                             // 최대크기 50mb, 넘어가면 자동으로 새로운 파일로 생성됨
             maxFiles: 1000,                                // 파일 개수는 최대 1000개까지
-            level: 'info',                                 // info 수준의 로그만 기록 (info 보다 높은 레벨만 출력)
-            showLevel: true,
+            level: 'info',                                 // info 수준의 로그만 기록 (info 보다 높은 레벨만 출력), 그 이하의 로그는 발생해도 기록하지 않음
+            showLevel: true,                               // 로그 출력시, 어느레벨의 로그인지 정보를 출력
             json: false, 
-            timestamp: timeStampFormat
+            timestamp: timeStampFormat                     // 저장될 시간 형식 (여기서는 콜백함수를 넘김 -> 로그 출력시 기록할 시간 포맷을 리턴하는 함수)
         }),
         new (winston.transports.Console)({
                 name: 'debug-console',
