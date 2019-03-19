@@ -22,7 +22,7 @@ var logger = winston.createLogger({                        // logger : 로그를
     transports: [                                          // winston 모듈로 만드는 logger는 transports라는 속성값으로 여러개의 설정 정보를 전달할 수 있다. (transports = 로그저장소)
         new (winstonDaily)({                               // 새로운 winstonDaily 객체 만듬 (파일정보출력포맷 : Daily, 로그를 매일 새로운 파일에 기록)
             name:'info-file',                              // 이름은 info-file
-            filename: './log/server',                      // 로그 저장할 위치
+            filename: './log/server',                      // 로그 저장할 위치, 이 폴더들이 실제해야함
             datePattern: '_yyyy-MM-yy-dd',                // 날짜패턴 (제대로 안되면 소문자 대문자로 바꾸고 .log 삭제해볼것)
             colorize: false,                               // 콘솔창의 로그가 컬러로 찍히지 않음
             maxsize: 50000000,                             // 최대크기 50mb, 넘어가면 자동으로 새로운 파일로 생성됨
