@@ -22,7 +22,7 @@ calc.add = function(a, b) {
     return a + b;
 };
 
-module.exports = calc;                            // 이제 calc 객체가 가진 속성과 메서드를 main모듈에서 사용가능
+module.exports = calc; // 이제 calc 객체가 가진 속성과 메서드를 main모듈에서 사용가능 (파일이름.메소드 형식으로)
 </pre>
 
 *main모듈
