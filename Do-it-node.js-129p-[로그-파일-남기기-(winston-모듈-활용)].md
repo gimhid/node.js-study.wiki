@@ -30,7 +30,7 @@ var logger = winston.createLogger({                        // logger : 로그를
             maxFiles: 1000,                                // 파일 개수는 최대 1000개까지
             level: 'info',                                 // info 수준의 로그만 기록 (info 보다 높은 레벨만 출력), 그 이하의 로그는 발생해도 기록하지 않음
             showLevel: true,                               // 로그 출력시, 어느레벨의 로그인지 정보를 출력
-            json: false, 
+            json: false,                                   // json 형식으로 출력할 것인지 여부
             timestamp: timeStampFormat                     // 저장될 시간 형식 (여기서는 콜백함수를 넘김 -> 로그 출력시 기록할 시간 포맷을 리턴하는 함수)
         }),
 // 콘솔출력
