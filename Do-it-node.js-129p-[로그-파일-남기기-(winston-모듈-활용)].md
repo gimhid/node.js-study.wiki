@@ -33,34 +33,34 @@ var logger = winston.createLogger({                        // logger : 로그를
             timestamp: timeStampFormat                     // 저장될 시간 형식 (여기서는 콜백함수를 넘김 -> 로그 출력시 기록할 시간 포맷을 리턴하는 함수)
         }),
         new (winston.transports.Console)({
-                name: 'debug-console',
-                colorize: true,
-                level: 'debug',
-                showLevel: true,
-                json: false,
-                timestamp: timeStampFormat
+            name: 'debug-console',
+            colorize: true,
+            level: 'debug',
+            showLevel: true,
+            json: false,
+            timestamp: timeStampFormat
         })
     ],
     exceptionHandlers: [
         new (winstonDaily)({
-                name: 'exception-file',
-                filename: './log/exception',
-                dataPattern: '_yyyy-MM-dd.log',
-                colorize: false,
-                maxsize: 50000000,
-                maxFiles: 1000,
-                level: 'error',
-                showLevel: true,
-                json: false,
-                timestamp: timeStampFormat
+            name: 'exception-file',
+            filename: './log/exception',
+            dataPattern: '_yyyy-MM-dd.log',
+            colorize: false,
+            maxsize: 50000000,
+            maxFiles: 1000,
+            level: 'error',
+            showLevel: true,
+            json: false,
+            timestamp: timeStampFormat
         }),
         new (winston.transports.Console)({
-                name: 'exception-console',
-                colorize: true,
-                level: 'debug',
-                showLevel: true,
-                json: false,
-                timestamp: timeStampFormat
+            name: 'exception-console',
+            colorize: true,
+            level: 'debug',
+            showLevel: true,
+            json: false,
+            timestamp: timeStampFormat
        })
     ]
 }); 
