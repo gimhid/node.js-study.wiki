@@ -67,3 +67,11 @@ var logger = winston.createLogger({                        // logger : 로그를
 </pre>
 
 실무에서 사용할 수 있는 로그 설정을 만들기 위해서는 이 정도의 코드가 필요하다.
+
+설정한 logger 객체를 이용하여 logger.info() , logger.debug() 등 원하는 로그 레벨에 따라 어플리케이션 로직 안에서 로깅을 합니다.
+소스의 마지막에 다음과 같이 로깅을 한경우 콘솔과 로그 파일에는 다음과 같이 기록됩니다.
+
+logger.info("infolevel 로깅");    
+
+2018-01-27 17:01:27.519 +0900 - info: infolevel 로깅
+
