@@ -14,7 +14,7 @@ var part모듈 = require('part모듈');
 part모듈.add(a, b);
 </pre><br>
 ## 방법 2. module.exports 활용<br>
- - 하나의 변수나 함수 또는 객체를 직접 할당 (보통 그대로 할당)
+ - 하나의 변수나 함수 또는 객체를 직접 할당 (보통 그대로 할당)<br>
 *part모듈
 <pre>
 var calc = {};
