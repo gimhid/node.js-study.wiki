@@ -12,4 +12,6 @@ console.log('1부터 1000까지 더한 결과물 : &d', result);
 console.log('현재 실행한 파일의 이름 확인 : %s', __filename);
 console.log('현재 실행한 파일의 패스 : %s', __dirname);
 
+
+// 여기서 __filename , __dirname 은 전역변수
 </pre>
