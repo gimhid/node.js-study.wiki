@@ -19,8 +19,8 @@ function timeStampFormat() {                               // 현재시간을 �
 };
 
 var logger = winston.createLogger({                        // logger : 로그를 출력하는 객체를 말함
-    // 파일저장
     transports: [                                          // winston 모듈로 만드는 logger는 transports라는 속성값으로 여러개의 설정 정보를 전달할 수 있다. (transports = 로그저장소)
+        // 로그파일에 대해 설정
         new (winstonDaily)({                               // 새로운 winstonDaily 객체 만듬 (파일정보출력포맷 : Daily, 로그를 매일 새로운 파일에 기록)
             name:'info-file',                              // 이름은 info-file
             filename: './log/server',                      // 로그 저장할 위치, 이 폴더들이 실제해야함
@@ -33,7 +33,7 @@ var logger = winston.createLogger({                        // logger : 로그를
             json: false,                                   // json 형식으로 출력할 것인지 여부
             timestamp: timeStampFormat                     // 저장될 시간 형식 (여기서는 콜백함수를 넘김 -> 로그 출력시 기록할 시간 포맷을 리턴하는 함수)
         }),
-        // 콘솔출력
+        // 로그 출력방식 설정 / 콘솔 transports 추가
         new (winston.transports.Console)({                 // 로깅할 방법(데이터를 모을 방법 = transporting할 방법)에 대해 정의 (file, db, mail, console 중 console창에 로깅하는 방법을 사용하겠다.)
             name: 'debug-console',
             colorize: true,
