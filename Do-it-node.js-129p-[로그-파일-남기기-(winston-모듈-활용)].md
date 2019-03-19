@@ -34,7 +34,7 @@ var logger = winston.createLogger({                        // logger : 로그를
             timestamp: timeStampFormat                     // 저장될 시간 형식 (여기서는 콜백함수를 넘김 -> 로그 출력시 기록할 시간 포맷을 리턴하는 함수)
         }),
 // 콘솔출력
-        new (winston.transports.Console)({                 // 로깅할 방법(transporting할 방법)에 대해 정의 (file, db, mail, console 중 console창에 로깅하는 방법을 사용하겠다.)
+        new (winston.transports.Console)({                 // 로깅할 방법(데이터를 모을 방법 = transporting할 방법)에 대해 정의 (file, db, mail, console 중 console창에 로깅하는 방법을 사용하겠다.)
             name: 'debug-console',
             colorize: true,
             level: 'debug',
