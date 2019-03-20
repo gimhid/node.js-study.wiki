@@ -14,7 +14,7 @@ var winston = require('winston');                          // 로그 처리 모�
 var winstonDaily = require('winston-daily-rotate-file');   // 로그 일별 처리 모듈
 var moment = require('moment');                            // 시간 처리 모듈
 
-function timeStampFormat() {                               // 현재시간을 나타내는 포맷 설정
+function timeStampFormat() {                               // 현재시간을 나타내는 포맷 설정     moment() 메서드는 현재 시간을 반환
     return moment().format('YYYY-MM-DD HH:mm::ss.SSS zz'); // ex) '2016-05-01 20:14:28.500+0900'
 };
 
