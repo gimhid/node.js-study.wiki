@@ -16,4 +16,11 @@ server.listen(port, function() {                      // server 객체에서 lis
 // 파일을 실행하면 콘솔창에 로그가 출력되면서 웹서버가 시작됨
 // 서버를 중지하고 싶다면 콘솔창의 위쪽 탭에 있는 흰색 사각형을 누르면 된다.
 </pre>
+웹서버 = 웹브라우저 클라이언트에서 HTTP 프로토콜로 요청한 정보를 처리한 후 응답을 보내주는 역할<br>
+6만개가 넘는 포트가 있음<br>
 
+createServer() 메소드로 만든 서버객체에서 사용할 수 있는 대표적인 메소드 2 가지<br>
+*서버객체.listen (port, [hostname], [backlog], [callback])<br>
+ - 서버를 실행하여 대기시킨다.<br>
+*close([callback])<br>
+ - 서버를 종료한다.<br>
