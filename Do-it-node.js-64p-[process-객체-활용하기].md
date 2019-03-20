@@ -15,7 +15,7 @@ if (process.argv.length > 2) {                                  // 만약 이 �
     console.log('세 번째 파라미터의 값 : &s', process.argv[2]);    // 3번째 파라미터의 값을 콘솔에 출력 (argv는 배열객체이므로 argv[2] 사용 가능) 
 }
 
-process.argv.forEach(function(item,index) {                     // 속성에 들어있는 모든 값을 하나씩 출력하고 싶다면 forEach() 메소드 활용
+process.argv.forEach(function(item,index) {                     // 속성에 들어있는 모든 값을 하나씩 출력하고 싶다면 forEach() 메소드 활용, forEach() 는 주어진 callback 을 배열에 있는 각 요소에 대해 오름차순으로 한 번씩 실행합니다.
     console.log(index + ' : ', item);                           // forEach() 메소드는 item 값과 index를 배열안에 함께 전달함 
 });
 </pre>
