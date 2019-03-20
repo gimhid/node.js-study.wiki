@@ -5,8 +5,8 @@ createServer() 메소드를 호출하면 서버 객체를 만들 수 있다.<br>
 <pre>
 var http = require('http');                           // http 모듈을 불러와 http 변수에 할당
 
-var server = http.createServer();                     // createServer() 메소드를 호출
-                                                      // 웹서버 객체를 생성 (server)
+var server = http.createServer();                     // createServer() 메소드를 호출하면
+                                                      // 웹서버 객체가 생성됨 (server)
 
 var port = 3000;                                      // 웹서버를 시작, 3000번 포트에서 클라이언트의 요청을 대기하겠다.
 server.listen(port, function() {                      // server 객체에서 listen() 메소드를 호출하면 웹서버가 시작된다.
