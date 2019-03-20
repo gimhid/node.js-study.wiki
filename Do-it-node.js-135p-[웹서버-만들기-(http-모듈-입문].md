@@ -9,11 +9,11 @@ var server = http.createServer();                     // createServer() 메소�
                                                       // 웹서버 객체가 생성됨 (server)
 
 var port = 3000;                                      // 웹서버를 시작, 3000번 포트에서 클라이언트의 요청을 대기하겠다.
-server.listen(port, function() {                      // server 객체에서 listen() 메소드를 호출하면 웹서버가 시작된다.
+server.listen(port, function() {                      // server 객체에서 listen() 메소드를 호출하면 웹서버가 시작된다. (서버를 실행하여 대기)
     console.log('웹서버가 시작되었습니다. : %d', port); // listen() 메소드 첫번째 파라미터: port 전달, 두번째 파라미터: 콜백함수(웹서버가 시작되면 호출됨)
 });
 
-// 파일일을 실행하면 콘솔창에 로그가 출력되면서 웹서버가 시작됨
+// 파일을 실행하면 콘솔창에 로그가 출력되면서 웹서버가 시작됨
 // 서버를 중지하고 싶다면 콘솔창의 위쪽 탭에 있는 흰색 사각형을 누르면 된다.
 </pre>
 
