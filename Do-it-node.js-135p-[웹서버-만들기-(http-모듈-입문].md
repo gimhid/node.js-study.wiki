@@ -1,0 +1,19 @@
+노드에 기본으로 http 모듈이 들어 있음<br>
+http 모듈을 로딩했을 때 반환되는 객체에는<br>
+createServer() 메소드가 정의되어 있다.<br>
+createServer() 메소드를 호출하면 서버 객체를 만들 수 있다.<br>
+<pre>
+var http = require('http');                         // http 모듈을 불러와 http 변수에 할당
+
+var server = http.createServer();                   // createServer() 메소드를 호출
+                                                    // 웹서버 객체를 생성 (server)
+
+var port = 3000;                                    // 웹서버를 시작, 3000번 포트에서 클라이언트의 요청을 대기한다.
+server.listen(port, function() {                    // server 객체에서 listen() 메소드를 호출하면 웹서버가 시작된다.
+    console.log('웹서버가 시작되었습니다. : %d', port); // listen() 메소드 첫번째 파라미터: port 전달, 두번째 파라미터: 콜백함수(웹서버가 시작되면 호출됨)
+});
+
+// 파일일을 실행하면 콘솔창에 로그가 출력되면서 웹서버가 시작됨
+// 서버를 중지하고 싶다면 콘솔창의 위쪽 탭에 있는 흰색 사각형을 누르면 된다.
+</pre>
+
