@@ -1,7 +1,7 @@
-노드에 기본으로 http 모듈이 들어 있음<br>
-http 모듈을 로딩했을 때 반환되는 객체에는<br>
-createServer() 메소드가 정의되어 있다.<br>
-createServer() 메소드를 호출하면 서버 객체를 만들 수 있다.<br>
+-노드에 기본으로 http 모듈이 들어 있음<br>
+-http 모듈을 로딩했을 때 반환되는 객체에는<br>
+-createServer() 메소드가 정의되어 있다.<br>
+-createServer() 메소드를 호출하면 서버 객체를 만들 수 있다.<br>
 <pre>
 var http = require('http');                           // http 모듈을 불러와 http 변수에 할당
 
@@ -20,7 +20,7 @@ server.listen(port, function() {                      // server 객체에서 lis
 6만개가 넘는 포트가 있음<br>
 
 createServer() 메소드로 만든 서버객체에서 사용할 수 있는 대표적인 메소드 2 가지<br>
-*서버객체.listen (port, [hostname], [backlog], [callback])<br>
- - 서버를 실행하여 대기시킨다.<br>
-*close([callback])<br>
- - 서버를 종료한다.<br>
+-서버객체.listen (port, [hostname], [backlog], [callback])<br>
+ * 서버를 실행하여 대기시킨다.<br>
+-close([callback])<br>
+ * 서버를 종료한다.<br>
