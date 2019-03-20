@@ -8,7 +8,7 @@ var http = require('http');                           // http 모듈을 불러�
 var server = http.createServer();                     // createServer() 메소드를 호출
                                                       // 웹서버 객체를 생성 (server)
 
-var port = 3000;                                      // 웹서버를 시작, 3000번 포트에서 클라이언트의 요청을 대기한다.
+var port = 3000;                                      // 웹서버를 시작, 3000번 포트에서 클라이언트의 요청을 대기하겠다.
 server.listen(port, function() {                      // server 객체에서 listen() 메소드를 호출하면 웹서버가 시작된다.
     console.log('웹서버가 시작되었습니다. : %d', port); // listen() 메소드 첫번째 파라미터: port 전달, 두번째 파라미터: 콜백함수(웹서버가 시작되면 호출됨)
 });
