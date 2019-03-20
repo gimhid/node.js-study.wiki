@@ -20,7 +20,7 @@ function timeStampFormat() {                               // 현재시간을 �
 
 var logger = winston.createLogger({                        // logger : 로그를 출력하는 객체를 말함
     transports: [                                          // winston 모듈로 만드는 logger는 transports라는 속성값으로 여러개의 설정 정보를 전달할 수 있다. (transports = 로그저장소)
-        // 로그파일에 대해 설정
+        // 로그파일의 option 설정
         new (winstonDaily)({                               // 새로운 winstonDaily 객체 만듬 (파일정보출력포맷 : Daily, 로그를 매일 새로운 파일에 기록)
             name:'info-file',                              // 이름은 info-file
             filename: './log/server',                      // 로그 저장할 위치, 이 폴더들이 실제해야함
