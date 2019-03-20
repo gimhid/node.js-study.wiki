@@ -1,6 +1,6 @@
 process 객체 = 프로그램을 실행했을때 만들어지는 프로세스 정보를 다루는 객체임
 
-*process.argv : 프로세스를 실행할때 전달되는 파라미터 정보를 담음<br>
+*process.argv : 프로세스를 실행할때 전달되는 파라미터 정보를 array형태로 담고 있음<br>
 *process.env  : process.env는 컴퓨터 환경정보를 json 형태로 담고 있으며 원하는 데이터를 골라 출력하면 된다.<br>
 *process.exit : 프로세스를 끝내는 메소드<br>
 <pre>
