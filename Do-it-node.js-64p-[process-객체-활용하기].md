@@ -16,6 +16,6 @@ if (process.argv.length > 2) {                                  // 만약 이 �
 }
 
 process.argv.forEach(function(item,index) {                     // 속성에 들어있는 모든 값을 하나씩 출력하고 싶다면 forEach() 메소드 활용
-    console.log(index + ' : ', item);                           // forEach() 메소드는 item 값과 index를 함께 전달함 
+    console.log(index + ' : ', item);                           // forEach() 메소드는 item 값과 index를 배열안에 함께 전달함 
 });
 </pre>
