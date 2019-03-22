@@ -22,7 +22,7 @@ var http = require('http');
 var server = http.createServer();                           // 웹서버 객체를 만든다.
 
 var port = 3000;
-server.listen(port, function() {
+server.listen(port, function() {                            // server.listen = (port, ~~)로 잘못씀
     console.log('서버가 시작되었습니다. : %d', port);          // port 3000에서 서버가 실행되어 대기
 });
 
@@ -48,7 +48,6 @@ server.on('close', function() {
 
 
 // 파일 실행한 이후, 웹브라우저를 연 다음, 주소창에 http://localhost:3000/ 을 입력해서 사이트를 열어보면 브라우저에는 반응이 없지만 콘솔창에 결과가 출력됨
-
 
 </pre>
 
