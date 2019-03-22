@@ -6,7 +6,7 @@ pc나 서버기계에 IP 주소가 여러게 있는 경우,<br>
 var http = require('http');
 var server = http.createServer();
 
-var host = '192,168,0,5'; // 웹서버를 시작하여 192,168,0,50 IP와 3000번 포트에서 대기하도록 설정한다. (IP는 내 pc가 인터넷에 연결될때의 IP로 바꾸어 지정해야함 - ipconfig /all)
+var host = '192,168,219,105'; // 웹서버를 시작하여 192,168,0,50 IP와 3000번 포트에서 대기하도록 설정한다. (IP는 내 pc가 인터넷에 연결될때의 IP로 바꾸어 지정해야함 - ipconfig /all)
 var port = 3000;
 server.listen(port, host, '50000', function() {
     console.log('웹서버가 시작되었습니다. : %s, %d, host, port);
