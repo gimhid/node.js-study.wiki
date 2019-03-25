@@ -1,7 +1,7 @@
 res 객체를 사용해서 응답을 보낼때 사용하는 주요 메소드
 * writeHead(statusCode[, statusMessage][, headers])                        // 응답으로 보낼 헤더를 만든다.<br>
 * write(chunk[encoding][, callback])                                       // 응답 본문(body) 데이터를 만든다. 여러번 호출 가능<br>
-* end([data][, encoding][, callback])                                      // 클라이언트로 응답을 전송.<br>  
+* end([data][, encoding][, callback])                                      // 클라이언트로 응답을 전송.<br> 
                                                                            // 파라미터에 데이터가 들어있다면 이 데이터를 포함시켜 응답을 전송한다.<br>
                                                                            // 클라이언트의 요청이 있을 때 한번은 호출되어야 응답을 보내며, 콜백함수가 지정되면 응답이 전송된 후 콜백함수가 호출됨<br>                         
 <pre>
@@ -17,7 +17,7 @@ server.listen(port, function() {
 server.on('request', function(req, res) {                                   // res객체의 writeHead(), write(), end() 메소드를 사용하면 클라이언트로 응답을 보낼 수 있다. 
     console.log('클라이언트 요청이 들어왔습니다.');
 
-    res.writehead(200, {'content-type' : 'text/html; charset = utf-8'});
+    res.writehead(200, {'content-type' : 'text/html; charset = utf-8'});   // 상태값 200: 정상처리 되었다. / 지금부터 응답할 메시지 본문은 html 문서임, utf-8로 인코딩 된 
     res.write('<!DOCTYPE html>');
     res.write('<html>');
     res.write('    <head>');
