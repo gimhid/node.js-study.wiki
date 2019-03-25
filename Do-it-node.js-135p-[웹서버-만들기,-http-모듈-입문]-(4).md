@@ -31,7 +31,7 @@ server.on('request', function(req, res) {                                   // r
 });
 
 
-server.on('close', function() P
+server.on('close', function() {
     console.log('서버가 종료됩니다.');
 });
 </pre>
