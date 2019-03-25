@@ -10,7 +10,7 @@ var server = http.createServer(function(req, res) {                        // �
     res.write('        <title>응답 페이지</title>');
     res.write('    </head>');
     res.write('    <body>');
-    res.write('        <h1>노드제이에스로부터의 응답 페이지<h1>');
+    res.write('        <1>노드제이에스로부터의 응답 페이지<1>');
     res.write('    </body>');
     res.write('</html>');
     res.end();                  
