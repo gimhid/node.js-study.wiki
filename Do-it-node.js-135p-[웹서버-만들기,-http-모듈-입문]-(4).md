@@ -35,3 +35,4 @@ server.on('close', function() {
     console.log('서버가 종료됩니다.');
 });
 </pre>
+// http://localhost:3000/으로 들어가볼것
