@@ -24,7 +24,7 @@ server.on('request', function(req, res) {                                   // r
     res.write('        <title>응답 페이지</title>');
     res.write('    </head>');
     res.write('    <body>');
-    res.write('        <h'1>노드제이에스로부터의 응답 페이지</h'1>');
+    res.write('        <1>노드제이에스로부터의 응답 페이지<1>');
     res.write('    </body>');
     res.write('</html>');
     res.end();                                                             // 응답을 모두 보냈다는 의미, end() 메소드가 호출될 때 클라이언트로 응답을 전송한다. 
