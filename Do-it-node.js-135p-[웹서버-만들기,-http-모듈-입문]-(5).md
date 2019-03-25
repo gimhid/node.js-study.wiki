@@ -1,3 +1,4 @@
+* 때에 따라서 이런 방법을 쓰기도 한다.
 <pre>
 var http = require('http');
 
