@@ -14,7 +14,7 @@ var server = http.createServer(function(req, res) {                        // �
     res.write('        <1>노드제이에스로부터의 응답 페이지<1>');
     res.write('    </body>');
     res.write('</html>');
-    res.end();                  
+    res.end();                                                              // 응답을 모두 보냈다는 의미, end() 메소드가 호출될 때 클라이언트로 응답을 전송한다.      
 });
 
 var port = 3000;                                                            // 서버 호출 부분에서 응답코드 입력시, 포트지정 및 listen메소드 호출을 뒤에서 해준다.
@@ -22,7 +22,7 @@ server.listen(port, function() {
     console.log('웹서버가 시작되었습니다. : %d', port);
 });
 
-// 응답을 모두 보냈다는 의미, end() 메소드가 호출될 때 클라이언트로 응답을 전송한다. 
+
 
 
 server.on('close', function() {
