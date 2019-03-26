@@ -23,4 +23,9 @@ server.on('request', function(req, res) {                       // request 이�
     var infile = fs.createReadStream(filename, {flags: 'r'} );  // 입력스트림을 infile 객체에 저장
     infile.pipe(res);                                           // infile.pipe 메소드를 호출하여 res에 연결
 });
+
+server.on('close', function() {
+    console.log('서버가 종료됩니다.');
+});
+
 </pre>
