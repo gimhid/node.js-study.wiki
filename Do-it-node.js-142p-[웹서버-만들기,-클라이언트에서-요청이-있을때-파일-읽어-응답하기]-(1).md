@@ -18,7 +18,7 @@ server.on('request', function(req, res) {                       // request 이�
     console.log('클라이언트 요청이 들어왔습니다.');                // log를 띄운 후 
 
     var filename = 'house.png'                                  // 'house.png'을 filename 객체에 할당
-    fs.readfile(filename, function(err, data) {                 // house.png 파일을 읽어들인다. 파일을 모두 읽으면 function(data)안의 data 파라미터로 파일내용이 전달된다. 
+    fs.readfile(filename, function(err, data) {                 // house.png 파일을 읽어들인다. fs.readfile 메소드는 파일을 모두 읽으면 콜백 function()안의 data 파라미터로 파일내용을 전달한다. 
         res.writeHead(200, {'content-Type': 'image/png'});      // 정상처리 되었고 응답할 콘텐트 타입은 이미지 데이터임을 표시
         res.write(data)                                         // data 파일을 클라이언트로 전송
         res.end();
