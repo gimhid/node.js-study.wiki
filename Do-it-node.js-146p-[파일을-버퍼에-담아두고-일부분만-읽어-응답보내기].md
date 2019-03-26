@@ -24,7 +24,7 @@ server.on('request', function(req, res) {                       // request 이�
     var curlength = 0;                                          // 출력한 데이터 길이를 저장할 변수
 
     fs.stat(filename, function(err, stats) {                    // fs.stat() -> 파일에 대한 정보를 담고 있는 객체, 사용법 -> fs.stat(path, callback), path에는 정보를 살펴 볼 파일의 경로가 들어감 
-        filelength = stats.size;                                // fs.stat() 호출되면 stats객체가 콜백함수에 전달되는 듯, stats 객체는 여러가지 속성을 가지고 있다. 이 중에 size(total file size in bytes)가 들어있음
+        filelength = stats.size;                                // fs.stat() 호출되서 파일을 읽으면 stats객체가 콜백함수에 전달되는 듯, stats 객체는 여러가지 속성을 가지고 있다. 이 중에 size(total file size in bytes)가 들어있음
     });
 
     res.writsHead(200, {'content-Type' : 'image/png'});
