@@ -8,11 +8,12 @@ add_history();
 <pre>
 res.on(~~)
 </pre>
+
 * 함수의 참조를 저장한(함수를 저장한) 변수앞에 new 키워드를 추가하면 함수가 생성자로 동작 [생성자 호출]
 <pre>
 var aaaa = new hamsu();
-* call, apply 활용
 </pre>
+* call, apply 활용<br><br><br><br>
 
 <pre>
 var sayHello = function() {
