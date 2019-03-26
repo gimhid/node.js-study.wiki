@@ -29,7 +29,8 @@ server.on('request', function(req, res) {                       // request 이�
 
     res.writsHead(200, {'content-Type' : 'image/png'});
 
-    infile.on('readable', function() {                          // readable 이벤트가 전달되면 콜백함수 실행 (읽기 가능한 스트림)         
+    infile.on('readable', function() {                          // readable 이벤트가 전달되면 콜백함수 실행 (읽기 가능한 스트림)
+                                                                // readable 이벤트는 stream의 한 이벤트로, 호출되면 stream.read()로 데이터를 읽는 타이밍이나 한번에 얼마나 읽을지를 제어할 수 있다. 만약 데이터를 읽을 수 없다면 readable이벤트는 다시 이벤트 루프에 던져지고 나중에 다시 걸리게 될 것이다.          
         var chunk;
         while (null !== (chunk = infile.read())) {              // chunk에 파일 데이터를 한 덩어리씩 읽어들인다. 끝까지 읽으면 null을 반환하고  while문 종료
              console.log('읽어들인 데이터 크기 : %d 바이트' , chunk.length);
