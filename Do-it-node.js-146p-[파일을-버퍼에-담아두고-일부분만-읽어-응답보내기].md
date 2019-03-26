@@ -34,9 +34,9 @@ server.on('request', function(req, res) {                       // request 이�
         while (null !== (chunk = infile.read())) {              // chunk에 파일 데이터를 한 덩어리씩 읽어들인다. 끝까지 읽으면 null을 반환하고  while문 종료
              console.log('읽어들인 데이터 크기 : %d 바이트' , chunk.length);
              curlength += chunk.length;                         // 출력한 데이터 총 길이 = chunk에 읽어들인 데이터 길이 총합
-             res.write(chunk, 'utf8', function(err) {           // chunk에 불러들일때마다 chunk를 중간 버퍼에 출력 (브라우저에 출력하는 것이 아님)
+             res.write(chunk, 'utf8', function(err) {           // chunk에 불러들일때마다 chunk를 중간 버퍼(res)에 출력 (브라우저에 출력하는 것이 아님)
                  console.log('파일 부분 쓰기 완료 : %d, 파일 크기 : %d, curlength, filelength);
-                 if (curlength >= filelength) {                 // 버퍼로 출력한 데이터의 총합이 파일의 데이터 크기와 같아지면
+                 if (curlength >= filelength) {                 // (res)버퍼로 출력한 데이터의 총합이 파일의 데이터 크기와 같아지면
                      res.end();                                 // res.end()를 호출하고 버퍼에 있던 모든 내용들이 클라이언트로 출력됨
                  }
              });    
