@@ -16,6 +16,7 @@ function add(a, b, callback) {
         return a+ ' + ' + b + ' = ' + result;                       // history가 호출되면 a + b = result를 리턴
     };
     return history;                                                 // history 함수를 반환, 다만 함수가 호출되지는 않았음 ()소괄호 없으므로
+    
 }
 
 var add_history = add (10, 10, function(result)     {               // add()함수에 파라미터를 넣어서 호출하고 리턴값 받음, return값인 history를 add_history 변수에 할당함
@@ -27,7 +28,7 @@ var add_history = add (10, 10, function(result)     {               // add()함�
 // 이 시점에서 add_history 는 function history임
 
 
-console.log(add_history);
+console.log(add_history);                                           // add_history = history
 console.log('결과값으로 받은 함수 실행 결과 : ' + add_history());       // add_history함수 호출됨 -> history호출됨 -> history 호출시 리턴값  a+ ' + ' + b + ' = ' + result;
 console.log(typeof(add_history));
 </pre>
