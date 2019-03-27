@@ -4,7 +4,7 @@
 * [함수 이름을 타이핑하는 것]과 [함수를 호출하는것] 구별해야
 
 <pre>
-ff = function() {
+ff = function() {              // var를 안붙여도 암묵적으로 변수 할당
     return 1;
 }
 
