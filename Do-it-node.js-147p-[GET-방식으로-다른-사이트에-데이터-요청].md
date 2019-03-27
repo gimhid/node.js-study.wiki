@@ -17,7 +17,7 @@ var req = http.get(options, function(res) {                // options에 기재�
                                                            // 받아온 데이터가 콜백함수의 파라미터로 전달됨 (res = buffer)
     console.log(res);                                      // console.log(res) 찍어보면 데이터가 들어있음
     var resData = '';                                      // 응답처리 / 응답 데이터(res)를 받을 때에는 data 이벤트와 end 이벤트로 처리한다.
-    res.on('data', function(chunk) {                       // data이벤트가 전달되면 chunk객체를 전달받는다. data이벤트에서 발생시킨 chunk는 buffer이다. 받아온 데이터가 chunk에 저장
+    res.on('data', function(chunk) {                       // 받아온 데이터가 chunk에 저장. data이벤트에서 발생시킨 chunk는 buffer이다.
         resData += chunk;                                  // data 이벤트가 발생하면 이때 chunk에 받은 데이터를 resData 변수에 담아둔다.
     });
     
