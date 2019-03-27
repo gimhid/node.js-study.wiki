@@ -9,5 +9,5 @@ ff = function() {
 let ll = ff;
 
 // 이러면 함수 호출됨
-
+// return값이 반환되지는 않음
 </pre>
