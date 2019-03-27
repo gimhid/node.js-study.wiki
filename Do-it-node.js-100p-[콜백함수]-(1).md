@@ -26,7 +26,7 @@ var add_history = add (10, 10, function(result) {
 
 // add_history에는 add함수의 return값인 history함수가 할당되었음
 
-// add_history를 호출한다. add_history는 add()를 호출, 내부에 생성된 함수 history도 호출된다.                                                     
+// add_history를 호출한다. add_history가 참조하고 있는 history함수가 호출된다.                                                      
 console.log('결과값으로 받은 함수 실행 결과 : ' + add_history()); 
 console.log('결과값으로 받은 함수 실행 결과 : ' + add_history());
 console.log('결과값으로 받은 함수 실행 결과 : ' + add_history());
