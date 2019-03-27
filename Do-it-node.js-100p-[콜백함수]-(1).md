@@ -19,6 +19,7 @@ function add(a, b, callback) {
 
 // 함수를 add_history변수에 할당, 이때 함수에 파라미터를 전달하고 함수호출 (뒤에 ();를 붙여서)
 // 파라미터가 정의된 순간, 위에서 대기하고 있던 callback(result)가 실행된다.
+// callback함수 밑의 라인도 실행되어 hisory가 반환된다.
 var add_history = add (10, 10, function(result) {
     console.log('파라미터로 전달된 콜백함수 호출됨');
     console.log('더하기 (10, 10의) 결과 : %d', result);
