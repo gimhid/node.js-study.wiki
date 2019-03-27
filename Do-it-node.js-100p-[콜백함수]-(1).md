@@ -17,12 +17,14 @@ function add(a, b, callback) {
     return history;
 }
 
-// 함수를 add_history변수에 할당, 이때 함수에 파라미터가 전달되면서 함수호출도 이루어진다. 
-// 파라미터가 정의된 순간, 위에서 대기하고 있던 callback(result)가 실행된다. history도 호출된다.
+// 함수를 add_history변수에 할당, 이때 함수에 파라미터가 전달되면서 함수호출도 이루어진다.
+// 파라미터가 정의된 순간, 위에서 대기하고 있던 callback(result)가 실행된다.
 var add_history = add (10, 10, function(result) {
     console.log('파라미터로 전달된 콜백함수 호출됨');
     console.log('더하기 (10, 10의) 결과 : %d', result);
 });
+
+// add_history에는 add함수의 return값인 history함수가 할당되었음
 
 // add_history를 호출한다. add_history는 add()를 호출, 내부에 생성된 함수 history도 호출된다.                                                     
 console.log('결과값으로 받은 함수 실행 결과 : ' + add_history()); 
