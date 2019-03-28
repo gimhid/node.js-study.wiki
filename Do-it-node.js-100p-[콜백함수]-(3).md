@@ -1,20 +1,13 @@
 <pre>
 var http = require('http');
 
-var server = http.createServer();
-
-server.addListener('request', function (request, response) {  
-    console.log('requested...');
+function onRequest(request, response) {  
     response.writeHead(200, {'Content-Type' : 'text/plain'});
-    response.write('Hello nodejs');
+    response.write('Hello World');
     response.end();
-});
+}
 
-server.addListener('connection', function(socket){  
-    console.log('connected...');
-});
-
-server.listen(8888);  
+http.createServer(onRequest).listen(8888);  
 </pre>
 * 비동기 Callback 호출 위의 예제에서 onRequest() 함수를 이벤트 리스너로 등록하였다.
 * 이 함수는 'request' 이벤트에 대한 Callback 역할을 한다. 
