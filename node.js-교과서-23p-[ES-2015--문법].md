@@ -112,12 +112,26 @@ const relationship2 = {
     name : 'zero',
     friends : ['nero', 'hero', 'xero'],
     logFriends() {
-        this.friends.forEach (friend
-            => {console.log(this.name, friend);
+        this.friends.forEach (friend                         // => 리터럴로 쓰면 이렇게 됨,
+            => {console.log(this.name, friend);              // 상위 스코프의 this를 그대로 사용할 수 있음
         });
     }
 };
 relationship2.logFriends();
+</pre>
+## 비구조화 할당
+<pre>
+var candyMachine = {
+    status : {name: 'node', count: 5},
+    getCandy : function() {
+        this.status.count--;
+        return this.status.count;}
+};
+var getCandy = candyMachine.getCandy;
+var count = candyMachine.status.count; 
+</pre>
+
+
 
 
 
