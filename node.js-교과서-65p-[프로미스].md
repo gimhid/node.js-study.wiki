@@ -51,11 +51,17 @@ return new Promise((resolve, reject)
 <pre>
 const condition = true;                               // true면 resolve를 전달  /    false면 reject를 전달
 const promise = new Promise((resolve, reject)         // condition 값을 받아 콜백 
-    => if (condition) {resolve('성공');               // condition이 true면 resolve에 '성공'매개변수 전달
+    => { if (condition) {resolve('성공');             // condition이 true면 resolve에 '성공'매개변수 전달
        }else{                                        // 
        reject('실패');
-       }
-});
+       } });
+
+promise.then((message) => {
+    console.log(message);                             // 성공(resolve)한 경우 실행
+    }).catch((error)=> {
+        console.error(error);                         // 실패(reject)한 경우 실행
+        });
+ 
 
 promise.then((message) => {return new Promise((resolve, reject)         // 콜백함수가 실행되어 new 프로미스를 반환
         => {resolve(message);                        // 프로미스는 resolve에 message를 매개변수로 전달 (message를 resolve)
