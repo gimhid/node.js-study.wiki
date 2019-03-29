@@ -3,12 +3,18 @@
 * 최근 자바스크립트, 노드의 API들이 콜백 대신 프로미스를 기반으로 구성됨
 <pre>
 const condition = true;                               // true면 resolve를 전달  /  false면 reject를 전달
-const promise = new Promise((resolve, reject) =>      // 프로미스를 생성, 안에 condition에서 값을 받는 콜백함수를 넣어줌 (파라미터는 resolve, reject)
+const promise = new Promise((resolve, reject) => {   // 프로미스를 생성, 안에 condition에서 값을 받는 콜백함수를 넣어줌 (파라미터는 resolve, reject)
        if (condition) {resolve('성공');              
        }else{
        reject('실패');
        }
 });
+
+promise.then((message) => {
+       console.log(message);                         // 성공(resolve)한 경우 실행
+       }).catch((error)=> {
+             console.error(error);                   // 실패(reject)한 경우 실행
+       });
 
 // 이런식으로 고쳐쓸 수 있을듯
 const promise = new Promise (function (resolve, reject) {
