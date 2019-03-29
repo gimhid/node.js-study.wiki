@@ -43,7 +43,7 @@ return new Promise((resolve, reject)
 </pre>    
 합치면 이렇게?
 <pre>
-const condition = true;                               // true면 resolve  /    false면 reject
+const condition = true;                               // true면 resolve 호출  /    false면 reject호출
 const promise = new Promise((resolve, reject)         // 프로미스를 생성, 안에 콜백함수를 넣어줌 (파라미터는 resolve, reject)
     => if (condition) {resolve('성공');              
        }else{
