@@ -23,3 +23,101 @@ let b = 1;       // 1
 const c;         // Error
 </pre>
 
+## 템플릿 문자열 (`) 백틱
+* 따옴표 대신 백틱(`)으로 덮은 후, ${객체}를 쓰면 훨씬 편하게 문자열과 합쳐서 사용가능
+<pre>
+var num1 = 1;
+var num2 = 2;
+var result = 3;
+var string1 = num1 + '더하기' + num2 '는\' + result + '\';
+console.log(string1);                                      // 1 더하기 2는 '3'
+</pre>
+이걸 이렇게 쓸 수 있음
+</pre>
+const num3 = 1;
+const num4 = 2;
+const result2 = 3;
+const string2 = `${num3} 더하기 ${num4} 는 ${result2}`;
+console.log(string2);                                      // 1 더하기 2는 '3' 
+</pre>
+
+## 객체 리터럴
+<pre>
+var sayNode = function() {
+    console.log('Node');
+};
+var es = 'ES';
+var oldObject = {
+    sayJS : function(){console.log('JS');};
+    sayNode : sayNode
+};
+
+oldObject[es+6] = 'Fantastic';
+oldObject.sayNode();             // Node
+oldObject.sayJS();               // JS
+console.log(oldObject.ES6);      // Fantastic
+
+/* 이런식으로 다시 쓸 수 있다.
+
+const newObject = {
+    sayJS() {
+    console.log('JS');          // 객체의 메서드에 함수를 연결할때는 그냥 콜론과function을 생략 가능
+    },
+    sayNode,                    // 키와 값이 동일하면 그냥 한번만 써도됨
+    [es+6] : 'Fantastic'        // 이전에는 객체의 리터럴 바깥에서 [es+6]을 해야 했으나 이제는 객체 리터럴안에서 바로 선언가능 
+};
+
+newObject.sayNode();            // Node
+newObject.sayJS();              // JS
+console.log(newObject.ES6);     // Fantastic
+
+## 화살표 함수
+* function 선언 대신 => 기호로 함수를 선언
+<pre>
+function add1 (x,y) {
+    return x + y;
+};
+const add2 = (x,y)
+    => {return x + y;};
+const add3 = (x,y)
+    => x + y;                        // return문을 생략 가능
+const add4 = (x,y)
+    => (x+y);                        // return문을 생략 가능
+
+// 모두 같은 기능
+</pre> 
+얘도 같은 기능
+<pre>
+function not1(x) {
+    return !x;
+};
+const not2 = x 
+    => !x;
+</pre>
+* 기존 function과 다른 점은 this 바인드 방식임
+<pre>
+var relationship1 = {
+    name : 'zero',
+    friends : ['nero', 'hero', 'zero'],
+    logFriends : function(){
+        var that = this;,                                     // this는 relationship을 가리킴
+        this.friends.forEach(function(friend) {
+            console.log(that.name, friend);
+            });
+        }
+    };
+relationship1.logFriends();
+
+const relationship2 = {
+    name : 'zero',
+    friends : ['nero', 'hero', 'xero'],
+    logFriends() {
+        this.friends.forEach (friend
+            => {console.log(this.name, friend);
+        });
+    },
+};
+
+
+
+
