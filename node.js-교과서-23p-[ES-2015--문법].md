@@ -94,14 +94,14 @@ function not1(x) {
 const not2 = x 
     => !x;
 </pre>
-* 기존 function과 다른 점은 this 바인드 방식임
+* =>이 기존 function과 다른 점은 this 바인드 방식임, 상위스코프의 this를 그대로 물려받음
 <pre>
 var relationship1 = {
     name : 'zero',
     friends : ['nero', 'hero', 'zero'],
-    logFriends : function(){
-        var that = this;,                                     // this는 relationship을 가리킴
-        this.friends.forEach(function(friend) {
+    logFriends : function(){                                  // 본래 내부함수이므로 this는 logFriends를 가리켜야 하지만 relationship을 가리킴
+        var that = this;                                     // that이라는 변수를 사용해서 relationship1에 간접접근
+        this.friends.forEach(function(friend) {              // forEach : 배열의 각 요소에 대해서 함수를 실행 (friend)는 임의 변수, 여기에 요소들이 들어감           
             console.log(that.name, friend);
             });
         }
@@ -115,8 +115,9 @@ const relationship2 = {
         this.friends.forEach (friend
             => {console.log(this.name, friend);
         });
-    },
+    }
 };
+relationship2.logFriends();
 
 
 
