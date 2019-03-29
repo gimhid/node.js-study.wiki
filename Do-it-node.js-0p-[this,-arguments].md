@@ -8,7 +8,7 @@
 ## this
 * this는 함수가 **[호출]되는 방식**에 따라 다른 객체를 참조한다.
 * 핵심은 메서드 호출이냐 / 함수 호출이냐 여부임
-1. 객체의 메서드로 호출될 경우( object.aa; ) - this는 해당 메서드를 호출한 객체로 바인딩된다. (this = object)
+**1. 객체의 메서드로 호출될 경우( object.aa; )** - this는 해당 메서드를 호출한 객체로 바인딩된다. (this = object)
 <pre>
 var exObject={                               // 객체 리터럴방식으로 변수선언
     name:'foo',                              // 속성 설정
@@ -25,7 +25,7 @@ var exObject2={                              // 객체 리터럴방식으로 �
 exObject2.greeting=exObject.greeting;        // 메서드 exObject2.greeting은 exObject.greeting을 참조 (같은 함수를 참조)
 exObject2.greeting();                        // 객체가 exObject2임, this 바인딩은 호출객체를 따라감(Object2)
 </pre>
-2. 단독함수로 호출될 경우 ( function(); ) - this는 전역객체에 바인딩 된다.  
+**2. 단독함수로 호출될 경우 ( function(); )** - this는 전역객체에 바인딩 된다.  
 <pre>
 function helloGlobal(){
     console.log('Hello '+ this.name);
@@ -33,7 +33,7 @@ function helloGlobal(){
 var name='bar';
 helloGlobal();                               // this는 전역변수를 따라감 (전역변수.name) -> hello bar
 </pre>
-3. 만약 객체 메서드에서 내부함수를 정의하고, 바로 내부함수를 호출하면 this는 global 변수를 따라가간다. 
+**3.** 만약 객체 메서드에서 내부함수를 정의하고, **바로 내부함수를 호출하면** this는 global 변수를 따라가간다. 
 <pre>
 var x=1;                              // 변수선언 (number객체)
 var exObject={                        // 객체리터럴 방식으로 변수선언
@@ -48,18 +48,18 @@ var exObject={                        // 객체리터럴 방식으로 변수선
 }
 exObject.methodFunc();                // 객체의 메서드로 호출, 여기에서 this는 exObject를 참조, 출력은 100
 </pre>
-4. 만약 내부함수에서 this를 해당객체로 참조하고 싶다면, 함수 정의전에 다른 변수(예 : that)에 this를 할당하고 this 대신 참조하면 된다. 
+**4.** 만약 내부함수에서 this를 해당객체로 참조하고 싶다면, 함수 정의전에 다른 변수(예 : that)에 this를 할당하고 this 대신 참조하면 된다. 
 <pre>
 var x=1;                             // 변수선언 (number객체)
 var exObject={                       // 객체리터럴 방식으로 변수선언
     x:100,                           // X속성 설정
     methodFunc:function(){           // 객체의 메서드 설정 
-        console.log(this.x);         // 여기에서 this는 exObject를 참조, 출력은 100
-        var that=this;               // 함수를 정의하기 전에 다른 변수 that에 this를 할당 
+        console.log(this.x);         // 메서드로 this가 정의됨, 여기서 1차적으로 this는 exObject를 참조
+        var that=this;               // 함수를 정의하기 전에 다른변수 that에 this를 할당 (this는 exObject참조) 
         var innerFunc=function(){    // 객체의 메서드 내부에 함수 정의
             console.log(that.x);     // that은 exObject를 참조
         }
-        innerFunc();                 // 내부함수 호출, 출력은 100 
+        innerFunc();                 // 바로 내부함수 호출, 그러나 that이 exobject를 가리키므로 출력은 100 
     }
 }
 exObject.methodFunc();               // 여기에서 this는 exObject를 참조, 출력은 100
