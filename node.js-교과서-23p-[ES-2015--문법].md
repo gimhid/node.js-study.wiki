@@ -120,16 +120,48 @@ const relationship2 = {
 relationship2.logFriends();
 </pre>
 ## 비구조화 할당
+기본
 <pre>
 var candyMachine = {
     status : {name: 'node', count: 5},
     getCandy : function() {
-        this.status.count--;
-        return this.status.count;}
+        this.status.count--;                                 // 메소드방식으로 정의, 호출this는 객체인 candyMachine을 참조
+        return this.status.count;}                           // 메소드방식으로 정의, 호출this는 객체인 candyMachine을 참조
 };
+
 var getCandy = candyMachine.getCandy;
 var count = candyMachine.status.count; 
 </pre>
+비구조화 할당하면
+<pre>
+const candyMachine = {
+    status : {name: 'node', count: 5},
+    getCandy() {
+        this.status.count--;
+        return this.status.count;
+        }
+};
+
+const {getCandy, status : {count}} = candyMachine;           // 이렇게 하면 candyMachine 객체 안의 속성을 찾아서 변수와 매칭해줌
+</pre>
+배열도 비구조화할 수 있다.
+<pre>
+var array = ['nodejs', {}, 10, true];
+var node = array[0];
+var obj = array[1];
+var bool = array [3];
+</pre>
+비구조화 할당하면 
+<pre>
+const array = ['nodejs', {}, 10, true];
+const [node, obj, bool] = array;
+
+// node에서도 자주 쓰는 방식임
+</pre>
+
+
+
+           
 
 
 
