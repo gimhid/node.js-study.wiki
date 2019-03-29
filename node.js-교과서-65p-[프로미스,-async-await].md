@@ -43,16 +43,16 @@ return new Promise((resolve, reject)
 </pre>    
 합치면 이렇게?
 <pre>
-const condition = true;                               // true면 resolve 호출  /    false면 reject호출
-const promise = new Promise((resolve, reject)         // 프로미스를 생성, 안에 콜백함수를 넣어줌 (파라미터는 resolve, reject)
-    => if (condition) {resolve('성공');              
-       }else{
+const condition = true;                               // 
+const promise = new Promise((resolve, reject)         // condition 값을 받아 콜백 (true면 resolve 호출  /    false면 reject호출)
+    => if (condition) {resolve('성공');               // 콜백함수 내용
+       }else{                                         // resolve, reject에 인자를 넣어줌
        reject('실패');
        }
 });
 
-promise.then((message)
-    => {return new Promise((resolve, reject)
+promise.then((message)                               // then은 resolve 인자를 받아 콜백 (message = '성공')
+    => {return new Promise((resolve, reject)         // 
         => {resolve(message);
         });
     }).then((message2)
