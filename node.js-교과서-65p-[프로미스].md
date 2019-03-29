@@ -105,7 +105,7 @@ function findAndSaveUser(Users) {
 </pre>
 프로미스 여러 개를 한번에 실행할 수 있는 방법 (promise.all)
 <pre>
-const promise1 = Promise.resolve('성공');
+const promise1 = Promise.resolve('성공'); // 즉시 resolve하는 프로미스를 만듬, promise1.then의 값은 '성공'
 const promise2 = Promise.resolve('성공');
 Promise.all([promise1, promise2]).then((result) => {console.log(result);})      // ['성공1', '성공2']
 .catch((error) => {console.error(error);  });
