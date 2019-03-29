@@ -43,10 +43,10 @@ return new Promise((resolve, reject)
 </pre>    
 합치면 이렇게?
 <pre>
-const condition = true;                               // 
+const condition = true;                               // true면 resolve를 전달  /    false면 reject를 전달
 const promise = new Promise((resolve, reject)         // condition 값을 받아 콜백 
     => if (condition) {resolve('성공');               // condition이 true면 resolve에 '성공'매개변수 전달
-       }else{                                         // 
+       }else{                                        // 
        reject('실패');
        }
 });
