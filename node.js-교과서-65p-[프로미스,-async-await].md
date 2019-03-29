@@ -62,7 +62,7 @@ promise.then((message)                               // then은 resolve인자를
                     });
         }).then((message3)                           // 이전then의 리턴값을 다음 then에서 message3에 받음
                 => {console.log(message3);           // message3를 로그로 출력
-                }).catch((error) => {console.log.error(error);  // 윗 작업이 수행된 후, catch가 실행
+                }).catch((error) => {console.log.error(error);  // 프로미스에서 reject가 호출되면 catch실행
                                  });                            // error가 있으면 로깅 
 </pre>
                  
