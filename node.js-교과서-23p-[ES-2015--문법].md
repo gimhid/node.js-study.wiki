@@ -9,7 +9,7 @@ if (true) {
 console.log(x);  // 3
 
 if (true) {
-    var y = 3;
+    const y = 3;
 }
 console.log(y);  // Uncaught ReferenceError y is not defined
                  // if블록 밖에서 if블록안의 변수에 접근할 수 없다.  
