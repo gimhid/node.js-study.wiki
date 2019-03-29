@@ -2,7 +2,7 @@
 * 콜백 헬 극복을 위해 사용
 * 최근 자바스크립트, 노드의 API들이 콜백 대신 프로미스를 기반으로 구성됨
 <pre>
-const condition = true;                               // true면 resolve  /    false면 reject
+const condition = true;                               // true면 resolve를 전달  /    false면 reject를 전달
 const promise = new Promise((resolve, reject)         // 프로미스를 생성, 안에 condition에서 값을 받는 콜백함수를 넣어줌 (파라미터는 resolve, reject)
     => if (condition) {resolve('성공');              
        }else{
