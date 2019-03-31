@@ -12,7 +12,7 @@
 promise를 사용해서 구현한 예시
 <pre>
 const makeRequest = () =>
-  getJSON()
+  getJSON()                               // getJSON() 은 promise로, data를 resolve해서 then으로 전달
     .then(data => {
       console.log(data)
       return "done"
@@ -23,7 +23,7 @@ makeRequest()
 async / await를 사용해서 구현한 예시
 <pre>
 const makeRequest = async () => {
-  console.log(await getJSON())
+  console.log(await getJSON())             // await getJSON() 은 console.log 호출이 getJSON() promise가 resolve된 이후에 일어나고, 그 후에 값을 출려할 것이라는 의미
   return "done"
 }
 
