@@ -49,7 +49,7 @@ function findAndSaveUser(Users) {
    
 // async/await를 쓰면
 async function findAndSaveUser(users) {                          // 함수 선언부를 일반 함수 대신 async function으로 교체한 후                                                   
-    try {                                                        // try/catch문으로 로직을 감싼다.
+    try {                                                        // try/catch문으로 로직을 감싼다. (try안에 있는 코드 실행 중 오류발생 시, 실행 흐름이 catch 블록으로 옮겨간다.)
         let user =  await Users.findOne({});                     // 프로미스 앞에 await를 붙여줌, 이제 함수는 해당 프로미스가 resolve될 때 까지 기다린 후 다음 로직으로 넘어간다. (findOne함수는 자체적으로 프로미스를 가지고 있음)            
         user.name = 'zero';
         user = await user.save();
