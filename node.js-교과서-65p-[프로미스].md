@@ -1,3 +1,5 @@
+* https://joshua1988.github.io/web-development/javascript/promise-for-beginners/
+* 설명 잘되있는 곳
 ## 프로미스
 * 콜백 헬 극복을 위해 사용
 * 최근 자바스크립트, 노드의 API들이 콜백 대신 프로미스를 기반으로 구성됨
