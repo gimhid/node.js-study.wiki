@@ -29,3 +29,44 @@ const makeRequest = async () => {
 
 makeRequest()
 </pre>
+
+<pre>
+    // 프로미스를 쓰면
+function findAndSaveUser(Users) {
+    Users.findOne({})                                             // {}에 대해 findOne 메서드 실행                          
+    .then((user) => {                                             // findOne 변수 안의 프로미스가 값 user를 resolve를 통해 then에 전달 
+        user.name = 'zero';                                       // user name을 zero로 바꿈
+        return user.save();})                                     // user.save(); 메서드를 실행한 값을 리턴받음
+        .then((user) => {
+            return Users.findOne({gender: 'm'});
+            })                // 
+            .then((user) => 
+                {console.log('생략');})
+                .catch(err => {
+                    console.err(err);
+                });                            // 에러는 한번에 처리
+    }
+   
+// async/await를 쓰면
+async function findAndSaveUser(users) {                          // 함수 선언부를 일반 함수 대신 async function으로 교체한 후                                                   
+    try {                                                        // try/catch문으로 로직을 감싼다.
+        let user =  await Users.findOne({});                     // 프로미스 앞에 await를 붙여줌, 이제 함수는 해당 프로미스가 resolve될 때 까지 기다린 후 다음 로직으로 넘어간다. (findOne함수는 자체적으로 프로미스를 가지고 있음)            
+        user.name = 'zero';
+        user = await user.save();
+        user = await Users.findOne({gender:'m'}); /*생략*/ 
+    }
+    catch (error) {console.error;};                              // catch에서 에러를 처리한다.
+
+
+// 화살표 함수도 async와 같이 사용할 수 있다.
+const findAndSaveUser = async (Users) =>
+    {
+    try {
+        let user = await Users.findOne({});                     // Users에서 하나를 찾아 user에 할당, 프로미스가 값을 resolve함(), 작업이 끝나면 다음 로직으로 넘어감
+        user.name = 'zero';
+        user = await user.save();
+        user = await Users.findOne({gender:'m'});                           
+        }
+    catch (error) { console.error(error);} 
+    }};
+</pre>
