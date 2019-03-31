@@ -69,4 +69,13 @@ const findAndSaveUser = async (Users) =>
         }
     catch (error) { console.error(error);} 
     }};
+
+// for문과 async/await를 같이 써서 promise.all을 대체할 수도 있다. 노드10버전부터 지원하는 ES2018 문법
+const promise1 = Promise.resolve('성공1');
+const promise2 = Promise.resolve('성공2');
+(async () =>
+    {for await (promise of [promise1, promise2]) {               // for await of 문을 사용해서 프로미스를 반복
+        console.log(promise);
+    }})();    
+
 </pre>
