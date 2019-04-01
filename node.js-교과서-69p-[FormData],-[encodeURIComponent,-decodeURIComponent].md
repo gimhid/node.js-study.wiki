@@ -34,5 +34,33 @@ xhr.onreadystatechange = function() {
 
 xhr.open('POST', 'http://www,zerocho.com/api/post/formdata');
 xhr.send(formData);                                          // send메서드에 데이터를 넣어 폼데이터 객체 전송
+</pre>
+# encodeURIComponent, decodeURIComponent
+* AJAX 요청을 보낼 때 'http://localhost:8003/search/노드' 처럼 주소에 한글이 들어가는 경우가 있음
+* 서버가 한글주소를 이해하지 못할 경우, encodeURIComponent 메서드를 사용
+* encodeURIComponent 메서드는 window 객체의 메서드임
+* 한글주소 부분을 encodeURIComponent 메서드로 감싸주면된다.
+
+<pre>
+var xhr = new XMLHttpRequest();
+xhr.onreadystatechange = function() {                     // 요청에 대한 콜백
+    if (xhr.readyState === xhr.DONE) {                    // 요청이 완료되면
+        if (xhr.status === 200 || xhr.status === 201) {   // 응답코드가 200이거나 201이면
+            console.log(xhr.responseText)                 // 서버에서 보내주는 값
+        }else{
+            console.error(xhr.responseText);
+        }
+    }
+};
+
+xhr.open('GET', 'https://www.zerocho.com/api/search/' + encodeURIComponent('노드'));  // 한글주소 인코딩 후 전송 (노드가 '%EB%85%B8%EB%93%9C'로 변환됨)
+xhr.send();                                               // 요청 전송
+
+// 이후 받는 쪽에서는 decodeURIComponent를 사용하면 된다. 
+// decodeURIComponent('%EB%85%B8%EB%93%9C')               // = 노드
+
+</pre>
+
+
 
 
