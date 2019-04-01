@@ -1,4 +1,6 @@
-* FormData : HTML form 태그의 데이터를 동적으로 제어할 수 있는 기능, 주로 AJAX와 함께 사용됨
+# FormData
+* HTML form 태그의 데이터를 동적으로 제어할 수 있는 기능
+* 주로 AJAX와 함께 사용됨
 <pre>
 var formData = new FormData();                 // 먼저 FormData 생성자로 formData 객체를 만듬
 formData.append('name', 'zerocho');            // 키 'name'에 값 'zerocho'를 추가
