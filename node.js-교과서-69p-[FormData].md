@@ -31,6 +31,6 @@ xhr.onreadystatechange = function() {
 };
 
 xhr.open('POST', 'http://www,zerocho.com/api/post/formdata');
-xhr.send(formData);                                                     // send메서드에 데이터를 넣어 폼데이터 객체 전송
+xhr.send(formData);                                          // send메서드에 데이터를 넣어 폼데이터 객체 전송
 
 
