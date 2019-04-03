@@ -1,0 +1,22 @@
+## global
+* 브라우저 js의 window와 같은 전역 객체임
+* global은 생략 가능, require도 global.require에서 global이 생략된 것 (console.객체도)
+* node에는 DOM이나 BOM이 없어 window와 document 객체를 사용할 수 없다(에러 발생) 
+* 전역객체라는 점을 이용하여 간단한 데이터를 파일끼리 공유할 때 사용하기도 한다. (가급적 쓰지말것)
+globalA.js
+<pre>
+module.exports = function() {global.message;}; // global A.js 모듈의 함수는 global.message의 값을 반환
+</pre>
+globalB.js
+<pre>
+const A = require('./globalA.js');             // A는 global A.js의 익명함수를 참조 (global.message의 값을 반환)
+global.message = '안녕하세요';                  // global.message에 문자열을 할당
+console.log(A());                              // A를 실행한 값을 콘솔에 띄움           
+
+// 콘솔에 node globalB 치면 안녕하세요 뜸
+
+</pre>
+
+1. console
+
+
