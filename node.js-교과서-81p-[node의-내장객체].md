@@ -2,8 +2,8 @@
 * 브라우저 js의 window와 같은 전역 객체임
 * global은 생략 가능, require도 global.require에서 global이 생략된 것 (console.객체도)
 * node에는 DOM이나 BOM이 없어 window와 document 객체를 사용할 수 없다(에러 발생) 
-* 전역객체라는 점을 이용하여 간단한 데이터를 파일끼리 공유할 때 사용하기도 한다. (유지보수 힘드므로 가급적 쓰지말것)
-<br>globalA.js
+* 전역객체라는 점을 이용하여 간단한 데이터를 파일끼리 공유할 때 사용하기도 한다. (유지보수 힘드므로 가급적 쓰지말것)<br>
+globalA.js
 <pre>
 module.exports = function() {global.message;}; // global A.js 모듈의 함수는 global.message의 값을 반환
 </pre>
