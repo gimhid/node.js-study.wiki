@@ -1,9 +1,8 @@
 * 노드는 코드를 모듈로 만들 수 있다는 점에서 브라우저의 자바스크립트와 차이가 있다. 
 * 모듈 사용시, require() 안에 불러올 모듈의 경로를 적어준다. (파일 경로에서 js나 json같은 확장자는 생략할 수 있다.)
 * require, module 객체는 노드의 내장객체로, 따로 선언할 필요없이 바로 사용 가능
-index.js / module1.js / module2.js 파일이 있을시 
 
-* 모둘 사용방법 1
+* 모둘 사용방법 1 (index.js / module1.js / module2.js 파일이 있을시)
 <pre>
 // 파일명 module1.js
 
