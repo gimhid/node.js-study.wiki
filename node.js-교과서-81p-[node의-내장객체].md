@@ -46,6 +46,11 @@ const immediate = setImmeditate(() => {console.log('즉시 실행);});
 const immediate2 = setImmediate(() => { console.log('실행되지 않습니다.');});
 
 clearImmediate(immediate2);                  // 바로 취소했으므로, immediate2는 실행되지 않음
+
+// setImmediate(콜백)과 setTimeout(콜백, 0)은 둘다 이벤트 루프를 거친 뒤 즉시 실행된다.
+// 상황에 따라 실행되는 순서가 달라질 수 있다.
+// 파일시스템접근, 네트워킹 같은 I/O 작업의 콜백함수 안에서 타이머를 호출할 경우는 setImmediate가 먼저 실행된다.
+// setTimeout(콜백, 0)은 쓰지 않는 것을 권장 
 </pre>
 
 
