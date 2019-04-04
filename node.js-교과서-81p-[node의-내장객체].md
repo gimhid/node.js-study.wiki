@@ -22,5 +22,40 @@ console.log(A());                              // A를 실행한 값을 콘솔�
 * 보통 디버깅을 위해 사용 (변수에 값이 제대로 들어가 있는지 확인, 에러내용을 콘솔에 표시, 코드 실행시간 측정 등)
 * console.js
 <pre>
+</pre>
+2. 타이머
+* setTimeout(콜백함수, 밀리초) : 주어진 시간 경과 후 콜백함수 실행
+* setInterval(콜백함수, 밀리초) : 주어진 시간마다 콜백함수를 반복실행
+* setImmediate(콜백함수) : 콜백함수를 즉시 실행
+* 각 타이머 함수들은 모두 아이디를 반환한다. 아이디를 사용하여 타이머를 취소할 수 있다.
+* clearTimeout(아이디) : setTimeout을 취소한다. 
+* clearInterval(아이디) : setInterval을 취소한다. 
+* clearImmediate(아이디) : setImmediate을 취소한다. 
+
+<pre>
+const timeout = setTimeout(() => {
+    console.log('1.5초 후 실행');}, 1500);
+
+const interval = setInterval(() => {console.log('1초마다 실행');}, 1000);
+const timeout2 = setTimeout(() => {console.log('실행되지 않습니다.'); }, 3000);
+setTimeout(() => {
+    clearTimeout(timeout2);
+    clearInterval(interval); }, 2500);
+
+const immediate = setImmeditate(() => {console.log('즉시 실행);});
+const immediate2 = setImmediate(() => { console.log('실행되지 않습니다.');});
+
+clearImmediate(immediate2);
+</pre>
+
+
+
+
+
+
+
+ 
+
+
 
 
