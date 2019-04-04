@@ -45,7 +45,7 @@ setTimeout(() => {
 const immediate = setImmeditate(() => {console.log('즉시 실행);});
 const immediate2 = setImmediate(() => { console.log('실행되지 않습니다.');});
 
-clearImmediate(immediate2);
+clearImmediate(immediate2);                  // 바로 취소했으므로, immediate2는 실행되지 않음
 </pre>
 
 
