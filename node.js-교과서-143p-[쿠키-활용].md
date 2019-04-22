@@ -1,0 +1,50 @@
+<pre>
+// 쿠키를 통해 나인지 식별하게 하는 방법
+
+/*
+
+먼저 이 html 파일로 로그인 파일을 같은 폴더안에 생성해준다.
+
+const http = require('http');
+const fs = require('fs');
+const url = require('url');
+
+const qs = require('querystring');
+const parseCookies = (cookie = '') => cookie
+    .split(';')
+    .map(v => v.split('='))
+    .map(([k, ...vs]) => [k, vs.join('=')])
+    .reduce((acc, [k, v]) => {
+        acc[k.trim()] = decodeURLComponent(v);
+        return acc; }, {});
+
+
+// 주소가 ./login으로 시작할 경우와 /로 시작할 경우의 2가지 경우에 대해서 
+
+http.createServer((req, res) => {
+                  const cookies = parseCookies(req.headers.cookie);
+                  if (req.url.startsWith('./login')) {                          // 주소가 /login으로 시작할 경우, url과 querystring 모듈로 각각 주소와 주소에 딸려오는 query를 분석
+                      const {query} = url.parse(req.url);                       // 주소를 분해
+                      const {name} = qs.parse(query);                           // url의 쿼리부분을 자바스크립트 객체로 분해
+                      const expires = new Date();
+                      expires.setMinutes(expires.getMinutes() + 5);             // 쿠키의 만료시간은 5분뒤로 설정
+                      res.writeHead(302, {                                      // 302응답코드 + 리다이렉트주소 + 쿠키를 헤더에 집어넣는다. 브라우저는 
+                          Location:'/',                                         // 이 응답코드를 보고 페이지를 해당주소로 리다이렉트한다.
+                          'Set-Cookie' : 'name = ${encodeURLComponent(name)}; Expires = ${expires.toGMTString()}; HttpOnly; path=/',// 헤더에 한글설정이 안되므로 name변수를 encodeURLCompnent 메서드로 인코딩함
+                      });
+                      res.end();
+                  }else if (cookies.name) {                                     // 주소가 /로 시작할 경우 등 /login으로 시작하는 이외의 경우, 쿠키가 있는지 먼저 확인
+                      res.writeHead(200, {'Content-Type':'text/html:charset = utf-8'}); // 아래라인의 한글 인코딩 문제 해결을 위해 Content-Type를 설정하여 인코딩 명시
+                      res.end('${cookies.name}님 안녕하세요');                    // 쿠키가 있다면 로그인한 상태로 간주하여 인사말을 보냄
+                  }else{                                                        // 쿠키가 없다면 로그인 할 수 있는 페이지를 보내줌 (server4.html)
+                      fs.readFile('./server4.html', (err, data) => {
+                          if (err) {
+                              throw err;
+                          }res.end(data);   
+                      });
+                  }                    
+}).listen(8083, () => {
+    console.log('8083번 포트에서 서버 대기중입니다.');
+});
+
+</pre>
