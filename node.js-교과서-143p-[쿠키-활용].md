@@ -33,7 +33,7 @@ const qs = require('querystring');
 const parseCookies = (cookie = '') => cookie
     .split(';')                                                                 // split은 리턴값을 배열로 반환 ["mycookie=test", "year=1994"]
     .map(v => v.split('='))                                                     // 화살표함수는 매개변수가 하나일시 소괄호 생략 가능 [["mycookie", "test"], ["year", "1994"]]
-    .map(([k, ...vs]) => [k, vs.join('=')])                                     // 바디부분의 표현식이 하나라면 중괄호, return도 생략가능 (중괄호를 생략하면 리턴도 생략해야한다.)
+    .map(([k, ...vs]) => [k, vs.join('=')])                                     // 바디부분의 표현식이 하나라면 중괄호, return도 생략가능 (중괄호를 생략하면 리턴도 생략해야한다.) , join은 배열을 문자열로 변환
     .reduce((acc, [k, v]) => { 
         acc[k.trim()] = decodeURLComponent(v);
         return acc; }, {});
