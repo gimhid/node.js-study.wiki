@@ -3,7 +3,7 @@
 
 /*
 
-먼저 이 html 파일로 로그인 파일을 같은 폴더안에 생성해준다.
+먼저 html 파일로 로그인 파일을 같은 폴더안에 생성해준다.
 
 const http = require('http');
 const fs = require('fs');
