@@ -34,7 +34,7 @@ const qs = require('querystring');
 const parseCookies = (cookie = '') => cookie
     .split(';')
     .map(v => v.split('='))                                                     // 화살표함수는 매개변수가 하나일시 소괄호 생략 가능
-    .map(([k, ...vs]) => [k, vs.join('=')])                                     // 바디부분의 표현식이 하나라면 중괄호, return도 생략가능
+    .map(([k, ...vs]) => [k, vs.join('=')])                                     // 바디부분의 표현식이 하나라면 중괄호, return도 생략가능 (중괄호를 생략하면 리턴도 생략해야한다.)
     .reduce((acc, [k, v]) => { 
         acc[k.trim()] = decodeURLComponent(v);
         return acc; }, {});
