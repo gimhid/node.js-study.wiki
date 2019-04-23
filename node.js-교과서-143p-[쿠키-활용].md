@@ -40,8 +40,10 @@ const parseCookies = (cookie = '') => cookie
 http.createServer((req, res) => {
                   const cookies = parseCookies(req.headers.cookie);
                   if (req.url.startsWith('./login')) {                          // 주소가 /login으로 시작할 경우, url과 querystring 모듈로 각각 주소와 주소에 딸려오는 query를 분석
+
 // url주소를 url.parse로 객체속성으로 분류하고 객체에 할당 * var ~~ = url.parse(~~~~)
 // -> 파싱된 것에서 query부분을 querystring.parse로 다시 분류하여 객체에 할당 * var ~~ = querystring.parse(~~~~)
+
                       const {query} = url.parse(req.url);                      
                       const {name} = qs.parse(query);                           // url의 쿼리부분을 자바스크립트 객체로 분해
                       const expires = new Date();
