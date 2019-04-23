@@ -1,4 +1,21 @@
 <pre>
+/*
+객체에서도 필요한 데이터만 뽑아서 변수로 할당할 수 있다.
+    let obj = {
+        name: 'godori',
+        address: 'Guldari',
+        age: 17
+    }
+
+    // 객체의 키 이름 값으로 새로운 변수 만들기
+    let {name, age} = obj;
+
+    // 다른 변수 이름으로 객체의 값을 할당 받기
+    let {name:myName, age:myAge} = obj;
+
+    console.log(name, age, myName, myAge); // godori, 17, godori, 17
+*/
+
 // 쿠키를 통해 나인지 식별하게 하는 방법
 
 /*
