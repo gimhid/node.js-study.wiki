@@ -26,6 +26,11 @@ const http = require('http');
 const fs = require('fs');
 const url = require('url');
 const qs = require('querystring');
+
+// 쿠키는 mycookie=test;year=1994처럼 문자열형식으로 오므로 
+// 이를 { mycookis : 'test', year : '1994' }와 같이 객체로 바꾸는 함수이다.
+
+출처: https://backback.tistory.com/326 [Back Ground]
 const parseCookies = (cookie = '') => cookie
     .split(';')
     .map(v => v.split('='))                                                     // 화살표함수는 매개변수가 하나일시 소괄호 생략 가능
