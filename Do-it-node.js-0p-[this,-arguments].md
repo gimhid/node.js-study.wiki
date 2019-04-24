@@ -43,14 +43,14 @@ var x=1;                              // 변수선언 (number객체)
 var exObject={                        // 객체리터럴 방식으로 변수선언
     x : 100,                          // X속성 설정
     methodFunc:function(){            // 객체의 메서드 설정
-        console.log(this.x);          // 이 시점에서 this는 exObject를 가르킴, 출력은 100        
+        console.log(this.x);          // 객체의 메서드로 호출될시 이 시점에서 this는 exObject를 가르킴, 출력은 100        
         var innerFunc=function(){     // 객체의 메서드 내부에 함수 정의
             console.log(this.x);      // 여기서 1차적으로 this는 exObject를 참조 
         } 
         innerFunc();                  // 메서드 방식이 아닌 바로 내부함수 호출하였음, 여기에서 this는 global을 참조 출력은 1
     } 
 }
-exObject.methodFunc();                // 객체의 메서드로 호출, 여기에서 this는 exObject를 참조, 출력은 100
+exObject.methodFunc();                // 출력은 100, 1
 </pre>
 **4.** 만약 내부함수에서 this를 해당객체로 참조하고 싶다면, 함수 정의전에 다른 변수(예 : that)에 this를 할당하고 this 대신 참조하면 된다. 
 <pre>
