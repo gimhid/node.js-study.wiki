@@ -28,7 +28,7 @@ console.dir(curURL);
 //먼저 querystring 모듈을 로드
 var querystring = require('querystring');
 var param = querystring.parse(curURL.query); // 파싱된 curURL 객체의 속성들 중 query속성에 있는 문자열만 파싱하여 다시 분류
-
+                                             // query : sm=top_hty&fbm=0&ie=utf8&query=steve+jobs
 console.dir(param);
 console.log('요청 파라미터 중 query의 값 : %s', param.query);
 console.log('원본 요청 파라미터 : %s', querystring.stringify(param)); //두번 파싱한 결과물을 다시 합쳐서 문자열로 변환
