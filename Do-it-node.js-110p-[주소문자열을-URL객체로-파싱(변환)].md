@@ -1,5 +1,7 @@
 <pre>
 "use strict"
+// url모듈 설명 참고 : https://blog.naver.com/pjok1122/221522864528
+
 //정리하면 url주소를 url.parse로 객체속성으로 분류하고 객체에 할당 * var ~~ = url.parse(~~~~)
 // -> 파싱된 것에서 query부분을 querystring.parse로 다시 분류하여 객체에 할당 * var ~~ = querystring.parse(~~~~)
 
