@@ -3,8 +3,8 @@
 //정리하면 url주소를 url.parse로 객체속성으로 분류하고 객체에 할당 * var ~~ = url.parse(~~~~)
 // -> 파싱된 것에서 query부분을 querystring.parse로 다시 분류하여 객체에 할당 * var ~~ = querystring.parse(~~~~)
 
-// url.parse() : 주소 문자열을 URL객체로 변환
-// url.format() : URL객체를 주소 문자열로 변환
+// url.parse() : 주소 문자열을 [URL객체]로 변환
+// url.format() : URL객체를 [주소 문자열]로 변환
 
 
 //가장 먼저 require()메소드를 이용해서 url모듈을 로드
