@@ -10,6 +10,7 @@ var Calc = function() {
     });
 };
 
+// 함수 등 객체가 on, emit 등의 이벤트 처리를 하게 하기 위해서는 EventEmitter를 상속받아야 한다. 
 util.inherits(Calc, EventEmitter);                      // Calc 객체가 on, emit 등 이벤트처리를 할 수 있도록 EventEmitter를 상속하게 해줌  (inherits도 util 모듈에 포함)
 
 Calc.prototype.add = function (a, b) {                  // 인스턴스 객체에서도 계산기능을 쓸수 있게 프로토타입에 메소드 설정
