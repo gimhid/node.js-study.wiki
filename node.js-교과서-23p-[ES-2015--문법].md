@@ -80,9 +80,9 @@ function add1 (x,y) {
 const add2 = (x,y)
     => {return x + y;};
 const add3 = (x,y)
-    => x + y;                        // return문을 생략 가능
+    => x + y;                        // {}를 생략하면 return문도 생략해야한다.
 const add4 = (x,y)
-    => (x+y);                        // return문을 생략 가능
+    => (x+y);                        // {}를 생략하면 return문도 생략해야한다.
 
 // 모두 같은 기능
 </pre> 
