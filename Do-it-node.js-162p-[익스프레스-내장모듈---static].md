@@ -23,7 +23,7 @@ ExpressExample/public/css/style.css     =>  http://localhost:3000/public/style.c
 
 
 // 만약 ExpressExample 프로젝트 안의 [public/images] 폴더에 들어있는 house.png 이미지 파일을 브라우저에서 보기 위해서는 app.js 파일 안에서 다음과 같이 응답을 보내면 된다.
-res.end("<img src ='/image/house.png' width='50%'>");
+res.end("*img src ='public/image/house.png' width='50%'*");
 
 
 // [public] 폴더 안에 있는 파일을 사이트의 /public 패스로 접근하도록 만들고 싶다면 static()메소드를 호출 할때 다음과 같이 패스를 지정
