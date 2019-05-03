@@ -71,7 +71,7 @@ newObject.sayNode();            // Node
 newObject.sayJS();              // JS
 console.log(newObject.ES6);     // Fantastic
 
-## 화살표 함수
+## 화살표 함수 (화살표 함수는 항상 익명함수임)
 * function 선언 대신 => 기호로 함수를 선언
 <pre>
 function add1 (x,y) {
