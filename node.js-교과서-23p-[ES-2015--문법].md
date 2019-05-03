@@ -102,7 +102,7 @@ var relationship1 = {
     logFriends : function(){                                 // 본래 내부함수이므로 this는 logFriends를 가리켜야 하지만 relationship을 가리킴 (메소드로 사용되는 경우, 메소드를 사용하는 객체를 가리킴)
         var that = this;                                     // that이라는 변수를 사용해서 relationship1에 간접접근
         this.friends.forEach(function(friend) {              // forEach : 배열의 각 요소에 대해서 함수를 실행 (friend)는 임의 변수, 여기에 요소들이 들어감           
-            console.log(that.name, friend);
+            console.log(that.name, friend);                  // forEach가 friends의 메소드로 사용됨, this는 firends를 가리킬 것이기에 that을 사용해서 relationship1로 간접접근하여 가리킴
             });
         }
     };
