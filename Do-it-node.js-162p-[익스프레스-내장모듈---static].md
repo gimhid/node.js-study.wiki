@@ -15,10 +15,10 @@ app.use('/public', static(path.join(__dirname, 'public'))); // public 폴더 안
                                                             // 이를 통해 요청패스와 특정폴더가 서로 연결됨 (매핑) 
                                                             // 클라이언트가 /public 요청패스로 public폴더에 접근가능
 /*
-ExpressExample/public/index.html        =>  http://localhost:3000/index.html 
-ExpressExample/public/images/house.png  =>  http://localhost:3000/house.png
-ExpressExample/public/js/main.js        =>  http://localhost:3000/main.js
-ExpressExample/public/css/style.css     =>  http://localhost:3000/style.css
+ExpressExample/public/index.html        =>  http://localhost:3000/public/index.html 
+ExpressExample/public/images/house.png  =>  http://localhost:3000/public/house.png
+ExpressExample/public/js/main.js        =>  http://localhost:3000/public/main.js
+ExpressExample/public/css/style.css     =>  http://localhost:3000/public/style.css
 */
 
 
