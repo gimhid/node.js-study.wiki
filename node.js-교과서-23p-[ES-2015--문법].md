@@ -131,6 +131,12 @@ var candyMachine = {
 
 var getCandy = candyMachine.getCandy;
 var count = candyMachine.status.count; 
+
+candyMachine.getCandy();                // -> 4
+candyMachine.getCandy();                // -> 3
+candyMachine.getCandy();                // -> 2
+console.log(candyMachine.status.count); // -> 2
+console.log(count);                     // -> 5
 </pre>
 비구조화 할당하면
 <pre>
