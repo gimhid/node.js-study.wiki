@@ -80,12 +80,13 @@ http.createServer(app).listen(3000, function() {
 });
 
 
-// login2.html파일에서 form태그를 설정, <form method='post', action='/process/login'>  => post방식에 /process/login 패스로 요청하도록 설정
+// login2.html파일에서 form태그를 설정, *form method='post', action='/process/login'*  => post방식에 /process/login 패스로 요청하도록 설정
 // 이후 http://localhost:3000/login2으로 들어가서 아이디와 패스워드를 입력해주면? => localhost:3000/process/login 주소로 응답화면이 뜬다.
 
 // 원리
 // login2.html 파일을 통해 클라이언트가 요청하는 패스=/process/login, 데이터를 서버로 보내는 방식=post
 // app.use()로 라우터를 등록하면 app객체에서 get(), post() 메소드를 사용할 수 있다.
 // router.route('/process/login').post(callback); 으로 요청패스 라우팅 등록
-// 이후, 클랑언트에서 /process/login 패스로 요청이 들어오면 이 라우팅 정보에 따라 callback이 실행됨
-</pre> 
+// 이후, 클라이언트에서 /process/login 패스로 요청이 들어오면 이 라우팅 정보에 따라 callback이 실행됨
+
+</pre>
