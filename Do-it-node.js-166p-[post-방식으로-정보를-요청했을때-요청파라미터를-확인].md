@@ -28,6 +28,8 @@ app.use(bodyParser.json());                         // 이를통해 json형식�
 // 그러면 다음 코드를 사용해 요청 파라미터를 참조할 수 있다. - var paramId = req.body.id;
 
 app.use(static(path.join(__dirname, 'public')));    // 책에 잘못쓰여있음, 이게 맞음 (http://localhost:3000/login.html로 접근하려면
+// app.use('/public', static(path.join(__dirname, 'public')));    // 이렇게 쓰면 http://localhost:3000/public/loging.html주소에서 public폴더에 있는 파일로 접근가능
+                                                                  // '/public'은 접근을 설정할 경로임    
 
 
 // 미들웨어에서 파라미터 확인
