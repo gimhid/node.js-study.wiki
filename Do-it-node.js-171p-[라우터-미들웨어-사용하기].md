@@ -1,3 +1,4 @@
+<pre>
 /*
 
 // 라우터 미들웨어 사용하기
@@ -79,4 +80,4 @@ http.createServer(app).listen(3000, function() {
 
 // login2.html파일에서 form태그를 설정, *form method='post', action='/process/login'*  => post방식에 /process/login 패스로 요청하도록 설정
 // 이후 http://localhost:3000/login2으로 들어가서 아이디와 패스워드를 입력해주면? => localhost:3000/process/login 주소로 응답화면이 뜬다.
- 
+</pre> 
