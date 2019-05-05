@@ -27,7 +27,7 @@ app.use(bodyParser.json());                         // 이를통해 json형식�
 // 위처럼 설정 하면 사용자 요청을 처리하는 미들웨어 안에서 요청객체의 body 객체 안에 요청파라미터가 들어감
 // 그러면 다음 코드를 사용해 요청 파라미터를 참조할 수 있다. - var paramId = req.body.id;
 
-app.use(static(path.join(__dirname, 'public')));    // 책에 잘못쓰여있음, 이게 맞음
+app.use(static(path.join(__dirname, 'public')));    // 책에 잘못쓰여있음, 이게 맞음 (http://localhost:3000/login.html로 접근하려면
 
 
 // 미들웨어에서 파라미터 확인
@@ -38,9 +38,9 @@ app.use(function(req, res, next) {
     var paramPassword = req.body.password || req.query.password;
     
     res.writeHead('200', {'Content-Type' : 'text/html ; charset=utf8'});
-    res.write('<h1>Express 서버에서 응답한 결과입니다</h1>');
-    res.write('<div><p>Param id : ' + paramId + '</p></div>');
-    res.write('<div><p>Param password : ' + paramPassword + '</p></div>');
+    res.write('*h1*Express 서버에서 응답한 결과입니다*/h1*');
+    res.write('*div**p*Param id : ' + paramId + '*/p**/div*');
+    res.write('*div**p*Param password : ' + paramPassword + '*/p**/div*');
     res.end();
 });
 
