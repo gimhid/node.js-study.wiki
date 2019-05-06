@@ -35,7 +35,7 @@ router.route('/process/login/:name').post(function (req, res) {   // app.post메
     console.log('/process/login/:name 처리함');
     
     var paramName = req.params.name;                              // /process/login/ 뒤에 오는 값은 req.params 객체안에 들어감
-                                                                  // 따라서 :name으로 표시된 부분에 넣어 전달된 값은 req.params.name 속성으로 접근할 수 있다. (이를 Token이라 부름)
+                                                                  // 따라서 클라이언트측에서 :name으로 표시된 부분에 넣어 전달된 값은 req.params.name 속성으로 접근할 수 있다. (이를 Token이라 부름)
     var paramId = req.body.id || req.query.id;                    
     var paramPassword = req.body.password || req.query.password;
     
