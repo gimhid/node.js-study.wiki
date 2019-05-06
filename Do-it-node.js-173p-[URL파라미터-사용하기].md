@@ -57,7 +57,7 @@ http.createServer(app).listen(3000, function() {
     console.log('Express서버가 3000번 포트에서 시작됨.')
 });
 
-// login3.html파일에서 form태그를 설정, <form method='post', action='/process/login/mike'>  => post방식에 /process/login/mike 패스로 요청하도록 설정
+// login3.html파일에서 form태그를 설정, *form method='post', action='/process/login/mike'*  => post방식에 /process/login/mike 패스로 요청하도록 설정
 // 이후 html파일에서 로그인하면 mike라는 문자열이 URL파라미터로 전달된다. (즉 mike와 :name이 서로 매칭도어 처리된다.)
 // 이후 http://localhost:3000/login3으로 들어가서 아이디와 패스워드를 입력해주면? => localhost:3000/process/login/mike 주소로 응답화면이 뜬다.
 
